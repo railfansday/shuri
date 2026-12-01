@@ -1,0 +1,151 @@
+name: Crawl Repo & Audit Ads
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Crawl Files & Generate Report
+        run: |
+          python - << 'EOF'
+          import os
+          import re
+          import json
+          from html.parser import HTMLParser
+
+
+          class SimpleHTMLInfoParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.in_title = False
+                  self.title = ""
+                  self.scripts = []
+                  self.links = []
+
+              def handle_starttag(self, tag, attrs):
+                  attr_dict = dict(attrs)
+                  if tag.lower() == "title":
+                      self.in_title = True
+                  elif tag.lower() == "script" and "src" in attr_dict:
+                      self.scripts.append(attr_dict["src"])
+                  elif tag.lower() == "a" and "href" in attr_dict:
+                      self.links.append(attr_dict["href"])
+
+              def handle_endtag(self, tag):
+                  if tag.lower() == "title":
+                      self.in_title = False
+
+              def handle_data(self, data):
+                  if self.in_title:
+                      self.title += data.strip()
+
+
+          def crawl_repo(root_dir=".", ad_domain="bicea.org"):
+              report = {
+                  "workflows": [],
+                  "html_summary": {
+                      "total_html": 0,
+                      "with_target_ad": 0,
+                      "without_target_ad": 0,
+                      "missing_ad_files": [],
+                      "samples": []
+                  }
+              }
+
+              for root, _, files in os.walk(root_dir):
+                  if ".git" in root:
+                      continue
+
+                  for file in files:
+                      filepath = os.path.join(root, file)
+                      norm_path = filepath.replace("\\", "/")
+
+                      # 1. Crawl isi workflow .yml
+                      if ".github/workflows" in norm_path and file.endswith((".yml", ".yaml")):
+                          with open(filepath, "r", encoding="utf-8", errors="ignore") as f:
+                              content = f.read()
+
+                          triggers = re.findall(r"^\s{2}(push|pull_request|schedule|workflow_dispatch):", content, re.M)
+                          run_cmds = re.findall(r"run:\s*(.+)", content)
+
+                          report["workflows"].append({
+                              "file": norm_path,
+                              "triggers": triggers,
+                              "run_commands": [cmd.strip() for cmd in run_cmds]
+                          })
+
+                      # 2. Crawl isi file .html
+                      elif file.endswith(".html"):
+                          report["html_summary"]["total_html"] += 1
+                          with open(filepath, "r", encoding="utf-8", errors="ignore") as f:
+                              html_content = f.read()
+
+                          parser = SimpleHTMLInfoParser()
+                          try:
+                              parser.feed(html_content)
+                          except Exception:
+                              pass
+
+                          has_ad = (ad_domain in html_content) or any(ad_domain in s for s in parser.scripts)
+                          if has_ad:
+                              report["html_summary"]["with_target_ad"] += 1
+                          else:
+                              report["html_summary"]["without_target_ad"] += 1
+                              if len(report["html_summary"]["missing_ad_files"]) < 100:
+                                  report["html_summary"]["missing_ad_files"].append(norm_path)
+
+                          if len(report["html_summary"]["samples"]) < 20:
+                              report["html_summary"]["samples"].append({
+                                  "file": norm_path,
+                                  "title": parser.title[:120],
+                                  "has_target_ad": has_ad,
+                                  "scripts_count": len(parser.scripts),
+                                  "links_count": len(parser.links)
+                              })
+
+              with open("crawl_report.json", "w", encoding="utf-8") as out:
+                  json.dump(report, out, indent=2, ensure_ascii=False)
+
+              summary = (
+                  f"### Hasil Crawl Repositori\n"
+                  f"- **Workflow ditemukan:** {len(report['workflows'])}\n"
+                  f"- **Total file HTML:** {report['html_summary']['total_html']}\n"
+                  f"- **HTML dengan iklan ({ad_domain}):** {report['html_summary']['with_target_ad']}\n"
+                  f"- **HTML belum ada iklan:** {report['html_summary']['without_target_ad']}\n"
+              )
+              print(summary)
+
+              summary_file = os.environ.get("GITHUB_STEP_SUMMARY")
+              if summary_file:
+                  with open(summary_file, "a", encoding="utf-8") as sf:
+                      sf.write(summary)
+
+
+          if __name__ == "__main__":
+              crawl_repo(".")
+          EOF
+
+      - name: Commit Crawl Report
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add crawl_report.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "📊 Update crawl_report.json" && git push)
