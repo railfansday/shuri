@@ -1,0 +1,43 @@
+name: Scrape US Trends (Max 5000)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scrape-us:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: mbstring, xml, curl, sqlite3, pdo_sqlite, zip
+
+      - name: Run Shuriken Scrape US Trends
+        run: |
+          cd shuriken
+          php shuriken image:scrape --trends=us --max=5000
+
+      - name: Commit & Push Results
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add .
+          if ! git diff --cached --quiet; then
+            git commit -m "📈 Scrape trends US max 5000"
+            git pull --rebase origin main
+            git push
+          else
+            echo "Tidak ada perubahan file untuk di-commit."
+          fi
