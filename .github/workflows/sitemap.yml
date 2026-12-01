@@ -1,0 +1,82 @@
+name: Generate Sitemap XML
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate sitemap.xml
+        env:
+          SITE_URL: "https://railfansday.github.io/shuri"
+        run: |
+          python - << 'EOF'
+          import os
+          from datetime import datetime, timezone
+          from urllib.parse import quote
+          import xml.etree.ElementTree as ET
+
+          base_url = os.environ.get("SITE_URL", "").rstrip("/")
+          skip_dirs = {".git", ".github", "shuriken", "vendor", "node_modules"}
+          html_paths = []
+
+          for root, dirs, files in os.walk("."):
+              dirs[:] = [d for d in dirs if d not in skip_dirs]
+              for fname in sorted(files):
+                  if not fname.endswith(".html"):
+                      continue
+                  rel_path = os.path.relpath(os.path.join(root, fname), ".").replace("\\", "/")
+                  html_paths.append(rel_path)
+
+          # Urutkan index.html di paling atas jika ada
+          html_paths.sort(key=lambda p: (0 if p == "index.html" else 1, p))
+
+          urlset = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+          today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+          for rel_path in html_paths:
+              encoded_path = quote(rel_path, safe="/")
+              loc = f"{base_url}/{encoded_path}" if base_url else encoded_path
+
+              url_el = ET.SubElement(urlset, "url")
+              ET.SubElement(url_el, "loc").text = loc
+              ET.SubElement(url_el, "lastmod").text = today
+              ET.SubElement(url_el, "changefreq").text = "daily"
+              ET.SubElement(url_el, "priority").text = "1.0" if rel_path == "index.html" else "0.8"
+
+          tree = ET.ElementTree(urlset)
+          ET.indent(tree, space="  ")
+          tree.write("sitemap.xml", encoding="utf-8", xml_declaration=True)
+
+          print(f"Berhasil membuat sitemap.xml dengan {len(html_paths)} URL.")
+          EOF
+
+      - name: Commit & Push sitemap.xml
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add sitemap.xml
+          if ! git diff --cached --quiet; then
+            git commit -m "🗺️ Generate sitemap.xml"
+            git pull --rebase origin main
+            git push
+          else
+            echo "Tidak ada perubahan pada sitemap.xml."
+          fi
