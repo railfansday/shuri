@@ -1,5 +1,5 @@
 {
-  "unique_commands_count": 240,
+  "unique_commands_count": 241,
   "unique_commands": [
     "PHP Shuriken Commands",
     "php shuriken --version",
@@ -118,6 +118,7 @@
     "php shuriken image:scrape --trends=id --max=1000 --ai --provider=deepseek",
     "php shuriken image:scrape --trends=id --max=500 \\",
     "php shuriken image:scrape --trends=us",
+    "php shuriken image:scrape --trends=us --max=5000",
     "php shuriken image:scrape [options]",
     "php shuriken image:scrape \\",
     "php shuriken list",
@@ -242,8 +243,13 @@
     "php shuriken` Ditemukan\\n\")",
     "php shuriken`.\\n\")"
   ],
-  "total_matches": 343,
+  "total_matches": 345,
   "matches": [
+    {
+      "file": ".github/workflows/5000.yml",
+      "line": 30,
+      "command": "php shuriken image:scrape --trends=us --max=5000"
+    },
     {
       "file": ".github/workflows/cek.yml",
       "line": 1,
@@ -271,6 +277,41 @@
     },
     {
       "file": ".github/workflows/run.yml",
+      "line": 30,
+      "command": "php shuriken omakase"
+    },
+    {
+      "file": "./.github/workflows/5000.yml",
+      "line": 30,
+      "command": "php shuriken image:scrape --trends=us --max=5000"
+    },
+    {
+      "file": "./.github/workflows/cek.yml",
+      "line": 1,
+      "command": "PHP Shuriken Commands"
+    },
+    {
+      "file": "./.github/workflows/cek.yml",
+      "line": 26,
+      "command": "php shuriken Commands"
+    },
+    {
+      "file": "./.github/workflows/cek.yml",
+      "line": 101,
+      "command": "php shuriken` Ditemukan\\n\")"
+    },
+    {
+      "file": "./.github/workflows/cek.yml",
+      "line": 103,
+      "command": "php shuriken`.\\n\")"
+    },
+    {
+      "file": "./.github/workflows/live.yml",
+      "line": 27,
+      "command": "php shuriken omakase"
+    },
+    {
+      "file": "./.github/workflows/run.yml",
       "line": 30,
       "command": "php shuriken omakase"
     },
@@ -1928,36 +1969,6 @@
       "file": "./shuriken/docs/md/commands/token.md",
       "line": 199,
       "command": "php shuriken image:scrape --ai --provider=openai --keywords=\"resep\""
-    },
-    {
-      "file": "./.github/workflows/cek.yml",
-      "line": 1,
-      "command": "PHP Shuriken Commands"
-    },
-    {
-      "file": "./.github/workflows/cek.yml",
-      "line": 26,
-      "command": "php shuriken Commands"
-    },
-    {
-      "file": "./.github/workflows/cek.yml",
-      "line": 101,
-      "command": "php shuriken` Ditemukan\\n\")"
-    },
-    {
-      "file": "./.github/workflows/cek.yml",
-      "line": 103,
-      "command": "php shuriken`.\\n\")"
-    },
-    {
-      "file": "./.github/workflows/live.yml",
-      "line": 27,
-      "command": "php shuriken omakase"
-    },
-    {
-      "file": "./.github/workflows/run.yml",
-      "line": 30,
-      "command": "php shuriken omakase"
     }
   ]
 }
