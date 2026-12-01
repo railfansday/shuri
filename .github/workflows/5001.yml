@@ -1,0 +1,117 @@
+name: Find PHP Shuriken Commands
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  find-commands:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Crawl Clean PHP Shuriken Commands
+        run: |
+          python - << 'EOF'
+          import json
+          import os
+          import re
+
+          cmd_pattern = re.compile(r"\bphp(?:\s+[^\s;&|]+)?\s+shuriken\b[^\r\n;&|]*", re.IGNORECASE)
+          skip_dirs = {".git", "vendor", "node_modules"}
+          scan_exts = {".yml", ".yaml", ".sh", ".bash", ".ps1", ".bat", ".cmd", ".md", ".txt"}
+
+          matches = []
+          unique_set = set()
+          by_subcommand = {}
+
+          def clean_command(raw: str) -> str:
+              s = raw.strip()
+              # Hapus backtick, tanda kutip penutup berlebih, atau trailing backslash
+              s = re.sub(r"[`]+$", "", s).strip()
+              s = re.sub(r"\s*\\+$", "", s).strip()
+              s = re.sub(r"\s+", " ", s)
+              return s
+
+          def is_valid_cli_command(cmd: str) -> bool:
+              if not cmd:
+                  return False
+              # Abaikan baris narasi/kalimat penjelasan setelah tanda tutup backtick/tanda baca kalimat
+              if "` " in cmd or " adalah " in cmd or " untuk " in cmd or " silakan " in cmd:
+                  return False
+              if re.match(r"^php\s+shuriken\s+(Commands|Ditemukan)\b", cmd, re.IGNORECASE):
+                  return False
+              return True
+
+          for root, dirs, files in os.walk("."):
+              dirs[:] = [d for d in dirs if d not in skip_dirs]
+              for fname in sorted(files):
+                  ext = os.path.splitext(fname)[1].lower()
+                  if ext not in scan_exts:
+                      continue
+                  fpath = os.path.join(root, fname).replace("\\", "/")
+                  with open(fpath, "r", encoding="utf-8", errors="ignore") as f:
+                      for line_no, line in enumerate(f, start=1):
+                          stripped = line.strip()
+                          if not stripped or stripped.startswith("#"):
+                              continue
+                          for m in cmd_pattern.findall(line):
+                              cleaned = clean_command(m)
+                              if not is_valid_cli_command(cleaned):
+                                  continue
+                              matches.append({
+                                  "file": fpath,
+                                  "line": line_no,
+                                  "command": cleaned
+                              })
+                              unique_set.add(cleaned)
+
+                              sub_m = re.match(r"^php(?:\s+\S+)?\s+shuriken\s+([a-zA-Z0-9:_-]+)", cleaned)
+                              sub = sub_m.group(1) if sub_m else "root"
+                              by_subcommand.setdefault(sub, [])
+                              if cleaned not in by_subcommand[sub]:
+                                  by_subcommand[sub].append(cleaned)
+
+          for k in by_subcommand:
+              by_subcommand[k].sort()
+
+          report = {
+              "unique_commands_count": len(unique_set),
+              "unique_commands": sorted(unique_set),
+              "grouped_by_subcommand": by_subcommand,
+              "total_matches": len(matches),
+              "matches": matches
+          }
+
+          with open("shuriken_cli_commands.json", "w", encoding="utf-8") as out:
+              json.dump(report, out, indent=2, ensure_ascii=False)
+
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as sf:
+                  sf.write("### Ringkasan Perintah CLI `php shuriken`\n")
+                  sf.write(f"- **Total perintah unik:** {len(unique_set)}\n")
+                  for sub, cmds in sorted(by_subcommand.items()):
+                      sf.write(f"- **{sub}:** {len(cmds)} perintah\n")
+          EOF
+
+      - name: Commit Commands Report
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add shuriken_cli_commands.json
+          if ! git diff --cached --quiet; then
+            git commit -m "🔍 Update shuriken_cli_commands.json"
+            git pull --rebase origin main
+            git push
+          fi
