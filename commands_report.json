@@ -1,0 +1,188 @@
+{
+  "total_workflows": 9,
+  "total_shuriken_commands": 20,
+  "shuriken_commands": [
+    {
+      "workflow": ".github/workflows/400.yml",
+      "command": "if \".github\" in root or \".git\" in root or \"shuriken\" in root:"
+    },
+    {
+      "workflow": ".github/workflows/400yes.yml",
+      "command": "if \".github\" in root or \".git\" in root or \"shuriken\" in root:"
+    },
+    {
+      "workflow": ".github/workflows/cek.yml",
+      "command": "sf.write(\"### Ringkasan Crawl Perintah Shuriken\\n\")"
+    },
+    {
+      "workflow": ".github/workflows/cek.yml",
+      "command": "sf.write(f\"- **Perintah `shuriken` ditemukan:** {len(matched_commands)}\\n\")"
+    },
+    {
+      "workflow": ".github/workflows/command.yml",
+      "command": "if \"shuriken\" in s.lower():"
+    },
+    {
+      "workflow": ".github/workflows/injek.yml",
+      "command": "# Lewati folder sistem seperti .git, .github, atau shuriken source utama"
+    },
+    {
+      "workflow": ".github/workflows/injek.yml",
+      "command": "if \".github\" in root or \".git\" in root or \"shuriken/\" in root:"
+    },
+    {
+      "workflow": ".github/workflows/live.yml",
+      "command": "php shuriken omakase"
+    },
+    {
+      "workflow": ".github/workflows/live.yml",
+      "command": "# Mencari file html-*.zip terbaru di dalam shuriken/omakase"
+    },
+    {
+      "workflow": ".github/workflows/live.yml",
+      "command": "LATEST_HTML_ZIP=$(find shuriken/omakase -name \"html-*.zip\" -printf \"%T@ %p\\n\" | sort -n | tail -1 | cut -d' ' -f2-)"
+    },
+    {
+      "workflow": ".github/workflows/main.yml",
+      "command": "if [ -f \"shuriken-7.0.49.zip\" ]; then"
+    },
+    {
+      "workflow": ".github/workflows/main.yml",
+      "command": "echo \"Menghapus file shuriken lama jika bentrok...\""
+    },
+    {
+      "workflow": ".github/workflows/main.yml",
+      "command": "rm -f shuriken"
+    },
+    {
+      "workflow": ".github/workflows/main.yml",
+      "command": "echo \"Mengekstrak shuriken-7.0.49.zip...\""
+    },
+    {
+      "workflow": ".github/workflows/main.yml",
+      "command": "unzip -o \"shuriken-7.0.49.zip\" -d ."
+    },
+    {
+      "workflow": ".github/workflows/main.yml",
+      "command": "rm -f \"shuriken-7.0.49.zip\""
+    },
+    {
+      "workflow": ".github/workflows/main.yml",
+      "command": "echo \"File shuriken-7.0.49.zip tidak ditemukan.\""
+    },
+    {
+      "workflow": ".github/workflows/main.yml",
+      "command": "git commit -m \"📦 Extract shuriken-7.0.49.zip\" || echo \"Tidak ada file baru untuk di-commit\""
+    },
+    {
+      "workflow": ".github/workflows/run.yml",
+      "command": "php shuriken omakase"
+    },
+    {
+      "workflow": ".github/workflows/run.yml",
+      "command": "git commit -m \"🤖 Update hasil shuriken omakase\" || echo \"Tidak ada perubahan data\""
+    }
+  ],
+  "workflows": [
+    {
+      "file": ".github/workflows/400.yml",
+      "shuriken_commands": [
+        "if \".github\" in root or \".git\" in root or \"shuriken\" in root:"
+      ],
+      "run_blocks": [
+        "python3 - << 'EOF'\nimport os\nimport re\nhtml_files = []\n# Scan semua file HTML di root (kecuali file indeks atau folder sistem)\nfor root, dirs, files in os.walk(\".\"):\nif \".github\" in root or \".git\" in root or \"shuriken\" in root:\ncontinue\nfor file in files:\nif file.endswith(\".html\") and file != \"index.html\" and not file.startswith(\"page-\"):\nfile_path = os.path.join(root, file)\n# Ambil judul dari tag <title> jika ada\ntry:\nwith open(file_path, \"r\", encoding=\"utf-8\", errors=\"ignore\") as f:\ncontent = f.read()\nmatch = re.search(r'<title>(.*?)</title>', content, re.IGNORECASE)\ntitle = match.group(1).strip() if match else file\nexcept:\ntitle = file\nhtml_files.append({\"path\": file, \"title\": title})\n# Urutkan berdasarkan nama file/path agar rapi\nhtml_files = sorted(html_files, key=lambda x: x[\"path\"])\ntotal_articles = len(html_files)\nprint(f\"Total artikel ditemukan: {total_articles}\")\n# Bagi menjadi 400 artikel per halaman\nchunk_size = 400\nchunks = [html_files[i:i + chunk_size] for i in range(0, total_articles, chunk_size)]\ntotal_pages = len(chunks) if chunks else 1\nfor idx, chunk in enumerate(chunks):\npage_num = idx + 1\nfilename = \"index.html\" if page_num == 1 else f\"page-{page_num}.html\"\nitems_html = \"\"\nfor item in chunk:\nitems_html += f'<li><a href=\"{item[\"path\"]}\">{item[\"title\"]}</a></li>\\n'\n# Tombol navigasi halaman (Pagination)\npagination_html = '<div style=\"margin-top: 30px; text-align: center;\">'\nif page_num > 1:\nprev_file = \"index.html\" if page_num == 2 else f\"page-{page_num-1}.html\"\npagination_html += f'<a href=\"{prev_file}\" style=\"margin-right: 15px; padding: 8px 15px; background: #0066cc; color: white; text-decoration: none; border-radius: 4px;\">&laquo; Sebelumnya</a>'\npagination_html += f'<span>Halaman {page_num} dari {total_pages}</span>'\nif page_num < total_pages:\nnext_file = f\"page-{page_num+1}.html\"\npagination_html += f'<a href=\"{next_file}\" style=\"margin-left: 15px; padding: 8px 15px; background: #0066cc; color: white; text-decoration: none; border-radius: 4px;\">Berikutnya &raquo;</a>'\npagination_html += '</div>'\npage_content = f\"\"\"<!DOCTYPE html>\n<html lang=\"id\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Daftar Artikel - Halaman {page_num}</title>\n<style>\nbody {{ font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif; max-width: 900px; margin: 30px auto; padding: 0 20px; line-height: 1.6; color: #333; }}\nh1 {{ border-bottom: 2px solid #eaeaea; padding-bottom: 10px; }}\nul {{ list-style-type: disc; padding-left: 20px; }}\nli {{ margin-bottom: 8px; }}\na {{ color: #0066cc; text-decoration: none; }}\na:hover {{ text-decoration: underline; }}\n</style>\n</head>\n<body>\n<h1>Daftar Artikel (Halaman {page_num})</h1>\n<p>Menampilkan {len(chunk)} artikel pada halaman ini (Total: {total_articles} artikel).</p>\n<ul>\n{items_html}\n</ul>\n{pagination_html}\n</body>\n</html>\n\"\"\"\nwith open(filename, \"w\", encoding=\"utf-8\") as f:\nf.write(page_content)\nprint(f\"Berhasil membuat {filename} dengan {len(chunk)} artikel.\")\nEOF",
+        "git config --global user.name \"github-actions[bot]\"\ngit config --global user.email \"github-actions[bot]@users.noreply.github.com\"\ngit add index.html page-*.html\ngit commit -m \"📑 Generate paginated index (400 articles per page)\" || echo \"Tidak ada perubahan\"\ngit push"
+      ]
+    },
+    {
+      "file": ".github/workflows/400yes.yml",
+      "shuriken_commands": [
+        "if \".github\" in root or \".git\" in root or \"shuriken\" in root:"
+      ],
+      "run_blocks": [
+        "python3 - << 'EOF'\nimport os\nimport re\nhtml_files = []\n# Scan semua file HTML di root (kecuali file index/page utama)\nfor root, dirs, files in os.walk(\".\"):\nif \".github\" in root or \".git\" in root or \"shuriken\" in root:\ncontinue\nfor file in files:\nif file.endswith(\".html\") and file != \"index.html\" and not file.startswith(\"page-\"):\nfile_path = os.path.join(root, file)\nhtml_files.append(file_path)\n# Urutkan file agar susunannya konsisten\nhtml_files = sorted(html_files)\ntotal_articles = len(html_files)\nprint(f\"Total file artikel ditemukan: {total_articles}\")\n# Bagi menjadi 400 artikel per halaman\nchunk_size = 400\nchunks = [html_files[i:i + chunk_size] for i in range(0, total_articles, chunk_size)]\ntotal_pages = len(chunks) if chunks else 1\nfor idx, chunk in enumerate(chunks):\npage_num = idx + 1\nfilename = \"index.html\" if page_num == 1 else f\"page-{page_num}.html\"\ncombined_content = \"\"\nfor file_path in chunk:\ntry:\nwith open(file_path, \"r\", encoding=\"utf-8\", errors=\"ignore\") as f:\ncontent = f.read()\n# Ambil isi lengkap di dalam tag <body> (teks, paragraf, gambar, dll)\nbody_match = re.search(r'<body[^>]*>(.*?)</body>', content, re.DOTALL | re.IGNORECASE)\nif body_match:\nbody_content = body_match.group(1)\nelse:\nbody_content = content\n# Bungkus setiap artikel lengkap dengan pembatas agar rapi bersambung ke bawah\ncombined_content += f'''\n<article class=\"single-article\" style=\"margin-bottom: 60px; border-bottom: 3px solid #eee; padding-bottom: 40px;\">\n{body_content}\n</article>\n'''\nexcept Exception as e:\nprint(f\"Gagal membaca {file_path}: {e}\")\n# Tombol navigasi halaman (Pagination)\npagination_html = '<div style=\"margin: 50px 0; text-align: center; font-size: 18px;\">'\nif page_num > 1:\nprev_file = \"index.html\" if page_num == 2 else f\"page-{page_num-1}.html\"\npagination_html += f'<a href=\"{prev_file}\" style=\"margin-right: 20px; padding: 10px 20px; background: #0066cc; color: white; text-decoration: none; border-radius: 5px;\">&laquo; Sebelumnya</a>'\npagination_html += f'<span>Halaman {page_num} dari {total_pages}</span>'\nif page_num < total_pages:\nnext_file = f\"page-{page_num+1}.html\"\npagination_html += f'<a href=\"{next_file}\" style=\"margin-left: 20px; padding: 10px 20px; background: #0066cc; color: white; text-decoration: none; border-radius: 5px;\">Berikutnya &raquo;</a>'\npagination_html += '</div>'\n# Susun halaman HTML lengkap dengan CSS agar gambar responsif dan proporsional\npage_html = f\"\"\"<!DOCTYPE html>\n<html lang=\"id\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Kumpulan Artikel Lengkap & Gambar - Halaman {page_num}</title>\n<style>\nbody {{ font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.6; color: #333; background: #f9f9f9; }}\n.container {{ background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }}\nimg {{ max-width: 100%; height: auto; display: block; margin: 15px auto; border-radius: 6px; }}\nh1, h2, h3 {{ color: #111; }}\np {{ margin-bottom: 15px; }}\n</style>\n</head>\n<body>\n<div class=\"container\">\n<h1 style=\"text-align: center; margin-bottom: 40px;\">Kumpulan Artikel & Gambar (Halaman {page_num})</h1>\n{combined_content}\n{pagination_html}\n</div>\n</body>\n</html>\n\"\"\"\nwith open(filename, \"w\", encoding=\"utf-8\") as f:\nf.write(page_html)\nprint(f\"Berhasil merangkum {len(chunk)} artikel beserta gambar ke dalam {filename}.\")\nEOF",
+        "git config --global user.name \"github-actions[bot]\"\ngit config --global user.email \"github-actions[bot]@users.noreply.github.com\"\ngit add index.html page-*.html\ngit commit -m \"📚 Merge full articles and images into long pages (400 per page)\" || echo \"Tidak ada perubahan\"\ngit push"
+      ]
+    },
+    {
+      "file": ".github/workflows/cek.yml",
+      "shuriken_commands": [
+        "sf.write(\"### Ringkasan Crawl Perintah Shuriken\\n\")",
+        "sf.write(f\"- **Perintah `shuriken` ditemukan:** {len(matched_commands)}\\n\")"
+      ],
+      "run_blocks": [
+        "python - << 'EOF'\nimport json\nimport os\nimport re\nworkflows_data = []\nmatched_commands = []\nwf_dir = os.path.join(\".github\", \"workflows\")\nif os.path.isdir(wf_dir):\nfor fname in sorted(os.listdir(wf_dir)):\nif not fname.endswith((\".yml\", \".yaml\")):\ncontinue\nfpath = os.path.join(wf_dir, fname).replace(\"\\\\\", \"/\")\nwith open(fpath, \"r\", encoding=\"utf-8\", errors=\"ignore\") as f:\nlines = f.readlines()\nrun_blocks = []\ni = 0\nwhile i < len(lines):\nline = lines[i]\nm = re.match(r\"^(\\s*)run:\\s*(.*)$\", line)\nif m:\nbase_indent = len(m.group(1))\ninline_cmd = m.group(2).strip()\nif inline_cmd and inline_cmd not in (\"|\", \">\", \"|-\", \">-\", \"|+\", \">+\"):\nrun_blocks.append(inline_cmd)\ni += 1\nelse:\nblock_lines = []\ni += 1\nwhile i < len(lines):\ncurr = lines[i]\nif not curr.strip():\nblock_lines.append(\"\")\ni += 1\ncontinue\ncurr_indent = len(curr) - len(curr.lstrip(\" \"))\nif curr_indent <= base_indent:\nbreak\nblock_lines.append(curr.strip())\ni += 1\njoined = \"\\n\".join(x for x in block_lines if x != \"\").strip()\nif joined:\nrun_blocks.append(joined)\nelse:\ni += 1\nwf_matches = []\nfor block in run_blocks:\nfor cmd_line in block.splitlines():\nclean_cmd = cmd_line.strip()\nif not clean_cmd:\ncontinue\nif re.search(r\"\\bshuriken\\b\", clean_cmd, re.IGNORECASE):\nwf_matches.append(clean_cmd)\nmatched_commands.append({\n\"workflow\": fpath,\n\"command\": clean_cmd\n})\nworkflows_data.append({\n\"file\": fpath,\n\"shuriken_commands\": wf_matches,\n\"run_blocks\": run_blocks\n})\nreport = {\n\"total_workflows\": len(workflows_data),\n\"total_shuriken_commands\": len(matched_commands),\n\"shuriken_commands\": matched_commands,\n\"workflows\": workflows_data\n}\nwith open(\"commands_report.json\", \"w\", encoding=\"utf-8\") as out:\njson.dump(report, out, indent=2, ensure_ascii=False)\nprint(json.dumps(report, indent=2, ensure_ascii=False))\nsummary_path = os.environ.get(\"GITHUB_STEP_SUMMARY\")\nif summary_path:\nwith open(summary_path, \"a\", encoding=\"utf-8\") as sf:\nsf.write(\"### Ringkasan Crawl Perintah Shuriken\\n\")\nsf.write(f\"- **Total workflow:** {len(workflows_data)}\\n\")\nsf.write(f\"- **Perintah `shuriken` ditemukan:** {len(matched_commands)}\\n\")\nfor item in matched_commands:\nsf.write(f\"  - `{item['command']}` (*{item['workflow']}*)\\n\")\nEOF",
+        "git config --local user.email \"github-actions[bot]@users.noreply.github.com\"\ngit config --local user.name \"github-actions[bot]\"\ngit add commands_report.json\nif ! git diff --cached --quiet; then\ngit commit -m \"📊 Update commands_report.json\"\ngit pull --rebase origin main\ngit push\nfi"
+      ]
+    },
+    {
+      "file": ".github/workflows/command.yml",
+      "shuriken_commands": [
+        "if \"shuriken\" in s.lower():"
+      ],
+      "run_blocks": [
+        "python - << 'EOF'\nimport os\nimport re\nimport json\nworkflows = []\ntarget_commands = []\nwf_dir = \".github/workflows\"\nif os.path.isdir(wf_dir):\nfor fname in sorted(os.listdir(wf_dir)):\nif not fname.endswith((\".yml\", \".yaml\")):\ncontinue\nfpath = os.path.join(wf_dir, fname)\nwith open(fpath, \"r\", encoding=\"utf-8\", errors=\"ignore\") as f:\nlines = f.readlines()\ncmds = []\ni = 0\nwhile i < len(lines):\nline = lines[i]\nm = re.match(r\"^(\\s*)run:\\s*(.*)$\", line)\nif m:\nbase_indent = len(m.group(1))\nrest = m.group(2).strip()\nif rest and rest not in (\"|\", \">\", \"|-\", \">-\"):\ncmds.append(rest)\ni += 1\nelse:\nblock = []\ni += 1\nwhile i < len(lines):\ncurr = lines[i]\nif curr.strip() == \"\":\nblock.append(\"\")\ni += 1\ncontinue\ncurr_indent = len(curr) - len(curr.lstrip(\" \"))\nif curr_indent <= base_indent:\nbreak\nblock.append(curr.strip())\ni += 1\njoined = \"\\n\".join([b for b in block if b != \"\"]).strip()\nif joined:\ncmds.append(joined)\nelse:\ni += 1\nmatched = []\nfor c in cmds:\nfor subline in c.splitlines():\ns = subline.strip()\nif \"shuriken\" in s.lower():\nmatched.append(s)\ntarget_commands.append({\"file\": fpath, \"command\": s})\nworkflows.append({\n\"file\": fpath,\n\"shuriken_commands\": matched,\n\"all_run_blocks\": cmds\n})\nresult = {\n\"workflows_count\": len(workflows),\n\"shuriken_commands_found\": target_commands,\n\"workflows\": workflows\n}\nwith open(\"commands_report.json\", \"w\", encoding=\"utf-8\") as out:\njson.dump(result, out, indent=2, ensure_ascii=False)\nprint(json.dumps(result, indent=2, ensure_ascii=False))\nEOF"
+      ]
+    },
+    {
+      "file": ".github/workflows/injek.yml",
+      "shuriken_commands": [
+        "# Lewati folder sistem seperti .git, .github, atau shuriken source utama",
+        "if \".github\" in root or \".git\" in root or \"shuriken/\" in root:"
+      ],
+      "run_blocks": [
+        "python3 - << 'EOF'\nimport os\nad_script = \"\"\"\n<script>\natOptions = {\n'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',\n'format' : 'iframe',\n'height' : 90,\n'width' : 728,\n'params' : {}\n};\n</script>\n<script src=\"https://bicea.org/22/f9e40eb3b3cd05f1038aac7b36b33ad2\"></script>\n\"\"\"\ncount = 0\nfor root, dirs, files in os.walk(\".\"):\n# Lewati folder sistem seperti .git, .github, atau shuriken source utama\nif \".github\" in root or \".git\" in root or \"shuriken/\" in root:\ncontinue\nfor file in files:\nif file.endswith(\".html\"):\nfile_path = os.path.join(root, file)\nwith open(file_path, \"r\", encoding=\"utf-8\", errors=\"ignore\") as f:\ncontent = f.read()\n# Cek agar tidak ter-inject dua kali di file yang sama\nif \"f9e40eb3b3cd05f1038aac7b36b33ad2\" in content:\ncontinue\nif \"</body>\" in content:\nnew_content = content.replace(\"</body>\", f\"\\n{ad_script}\\n</body>\")\nelse:\nnew_content = content + f\"\\n{ad_script}\\n\"\nwith open(file_path, \"w\", encoding=\"utf-8\") as f:\nf.write(new_content)\ncount += 1\nprint(f\"Berhasil menyisipkan iklan ke {count} file HTML.\")\nEOF",
+        "git config --global user.name \"github-actions[bot]\"\ngit config --global user.email \"github-actions[bot]@users.noreply.github.com\"\ngit add .\ngit commit -m \"📢 Inject ads to all HTML files\" || echo \"Tidak ada perubahan\"\ngit push"
+      ]
+    },
+    {
+      "file": ".github/workflows/injekads.yml",
+      "shuriken_commands": [],
+      "run_blocks": [
+        "python - << 'EOF'\nimport os\nAD_MARKER = \"<!-- AD_INJECTED_V1 -->\"\nAD_SNIPPET = \"\"\"\n<!-- AD_INJECTED_V1 -->\n<script data-cfasync=\"false\" src=\"https://bicea.org/14/27e3078e9c99bd3f4101e4f1d3fcefca\"></script>\n\"\"\"\ninjected = 0\nskipped = 0\nfor root, _, files in os.walk(\".\"):\nif \".git\" in root or \".github\" in root:\ncontinue\nfor file in files:\nif not file.endswith(\".html\"):\ncontinue\npath = os.path.join(root, file)\nwith open(path, \"r\", encoding=\"utf-8\", errors=\"ignore\") as f:\ncontent = f.read()\nif AD_MARKER in content:\nskipped += 1\ncontinue\nchanged = False\nfor tag in [\"</head>\", \"</HEAD>\", \"</body>\", \"</BODY>\"]:\nif tag in content:\ncontent = content.replace(tag, f\"{AD_SNIPPET}\\n{tag}\", 1)\nchanged = True\nbreak\nif changed:\nwith open(path, \"w\", encoding=\"utf-8\") as f:\nf.write(content)\ninjected += 1\nprint(f\"Injected: {injected} | Skipped: {skipped}\")\nEOF",
+        "git config --local user.email \"github-actions[bot]@users.noreply.github.com\"\ngit config --local user.name \"github-actions[bot]\"\ngit add .\ngit diff --quiet && git diff --staged --quiet || (git commit -m \"📢 Inject ads to all HTML files\" && git push)"
+      ]
+    },
+    {
+      "file": ".github/workflows/live.yml",
+      "shuriken_commands": [
+        "php shuriken omakase",
+        "# Mencari file html-*.zip terbaru di dalam shuriken/omakase",
+        "LATEST_HTML_ZIP=$(find shuriken/omakase -name \"html-*.zip\" -printf \"%T@ %p\\n\" | sort -n | tail -1 | cut -d' ' -f2-)"
+      ],
+      "run_blocks": [
+        "php shuriken omakase",
+        "# Mencari file html-*.zip terbaru di dalam shuriken/omakase\nLATEST_HTML_ZIP=$(find shuriken/omakase -name \"html-*.zip\" -printf \"%T@ %p\\n\" | sort -n | tail -1 | cut -d' ' -f2-)\nif [ -n \"$LATEST_HTML_ZIP\" ] && [ -f \"$LATEST_HTML_ZIP\" ]; then\necho \"Mengekstrak $LATEST_HTML_ZIP ke root...\"\nunzip -o \"$LATEST_HTML_ZIP\" -d .\nelse\necho \"File html-*.zip tidak ditemukan.\"\nfi",
+        "git config --global user.name \"github-actions[bot]\"\ngit config --global user.email \"github-actions[bot]@users.noreply.github.com\"\ngit add .\ngit commit -m \"🚀 Update & Extract HTML Live\" || echo \"Tidak ada perubahan\"\ngit push"
+      ]
+    },
+    {
+      "file": ".github/workflows/main.yml",
+      "shuriken_commands": [
+        "if [ -f \"shuriken-7.0.49.zip\" ]; then",
+        "echo \"Menghapus file shuriken lama jika bentrok...\"",
+        "rm -f shuriken",
+        "echo \"Mengekstrak shuriken-7.0.49.zip...\"",
+        "unzip -o \"shuriken-7.0.49.zip\" -d .",
+        "rm -f \"shuriken-7.0.49.zip\"",
+        "echo \"File shuriken-7.0.49.zip tidak ditemukan.\"",
+        "git commit -m \"📦 Extract shuriken-7.0.49.zip\" || echo \"Tidak ada file baru untuk di-commit\""
+      ],
+      "run_blocks": [
+        "if [ -f \"shuriken-7.0.49.zip\" ]; then\necho \"Menghapus file shuriken lama jika bentrok...\"\nrm -f shuriken\necho \"Mengekstrak shuriken-7.0.49.zip...\"\nunzip -o \"shuriken-7.0.49.zip\" -d .\nrm -f \"shuriken-7.0.49.zip\"\nelse\necho \"File shuriken-7.0.49.zip tidak ditemukan.\"\nfi",
+        "git config --global user.name \"github-actions[bot]\"\ngit config --global user.email \"github-actions[bot]@users.noreply.github.com\"\ngit add .\ngit commit -m \"📦 Extract shuriken-7.0.49.zip\" || echo \"Tidak ada file baru untuk di-commit\"\ngit push"
+      ]
+    },
+    {
+      "file": ".github/workflows/run.yml",
+      "shuriken_commands": [
+        "php shuriken omakase",
+        "git commit -m \"🤖 Update hasil shuriken omakase\" || echo \"Tidak ada perubahan data\""
+      ],
+      "run_blocks": [
+        "php shuriken omakase",
+        "git config --global user.name \"github-actions[bot]\"\ngit config --global user.email \"github-actions[bot]@users.noreply.github.com\"\ngit add .\ngit commit -m \"🤖 Update hasil shuriken omakase\" || echo \"Tidak ada perubahan data\"\ngit push"
+      ]
+    }
+  ]
+}
