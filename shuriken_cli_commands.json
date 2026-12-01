@@ -1,0 +1,1963 @@
+{
+  "unique_commands_count": 240,
+  "unique_commands": [
+    "PHP Shuriken Commands",
+    "php shuriken --version",
+    "php shuriken Commands",
+    "php shuriken clear:data",
+    "php shuriken clear:data` (Awas ini mereset total seluruh database dari nol).",
+    "php shuriken image:export --platform=$platform",
+    "php shuriken image:export --platform=blogger",
+    "php shuriken image:export --platform=blogger --category=\"Technology\"",
+    "php shuriken image:export --platform=csv",
+    "php shuriken image:export --platform=html",
+    "php shuriken image:export --platform=html --chunk=500 --theme=five-dark",
+    "php shuriken image:export --platform=html --theme=$theme",
+    "php shuriken image:export --platform=html --theme=eight",
+    "php shuriken image:export --platform=html --theme=eight --site=pfp --chunk=500",
+    "php shuriken image:export --platform=html --theme=eight-mini --site_name=\"Foto Blog\"",
+    "php shuriken image:export --platform=html --theme=five --site=resep",
+    "php shuriken image:export --platform=html --theme=five --site=resep --chunk=500",
+    "php shuriken image:export --platform=html --theme=five \\",
+    "php shuriken image:export --platform=html --theme=five-dark",
+    "php shuriken image:export --platform=html --theme=five-dark --site_name=\"Blog Resep\"",
+    "php shuriken image:export --platform=html --theme=one --site=worksheets --chunk=500",
+    "php shuriken image:export --platform=html --theme=random",
+    "php shuriken image:export --platform=html --theme=six",
+    "php shuriken image:export --platform=html --theme=six --site=mapof --chunk=500",
+    "php shuriken image:export --platform=html --theme=six --site=nick --chunk=500",
+    "php shuriken image:export --platform=html \\",
+    "php shuriken image:export --platform=html`, kode script otomatis akan disuntikkan ke seluruh ribuan halaman artikel HTML yang ter-generate. Semua template Shuriken (Five, Galih, Shuriken, dll) semua mematuhi sistem *slot ads* ini.",
+    "php shuriken image:export --platform=hugo",
+    "php shuriken image:export --platform=native",
+    "php shuriken image:export --platform=wordpress",
+    "php shuriken image:export --platform=wordpress --category=\"Resep Masakan\"",
+    "php shuriken image:export --platform=wordpress --chunk=1000",
+    "php shuriken image:export --platform=wordpress --clear_post",
+    "php shuriken image:export --platform=wordpress \\",
+    "php shuriken image:export [options]",
+    "php shuriken image:export \\",
+    "php shuriken image:scrape --ai --keywords=\"resep\"",
+    "php shuriken image:scrape --ai --prompt=properti",
+    "php shuriken image:scrape --ai --prompt=review",
+    "php shuriken image:scrape --ai --prompt={name}",
+    "php shuriken image:scrape --ai --provider=cerebras",
+    "php shuriken image:scrape --ai --provider=claude",
+    "php shuriken image:scrape --ai --provider=claude --model=claude-haiku-4-5",
+    "php shuriken image:scrape --ai --provider=claude --model=claude-sonnet-4-6",
+    "php shuriken image:scrape --ai --provider=claude-cli",
+    "php shuriken image:scrape --ai --provider=deepseek",
+    "php shuriken image:scrape --ai --provider=deepseek --concurrency=15",
+    "php shuriken image:scrape --ai --provider=deepseek --prompt=list --image_count=5",
+    "php shuriken image:scrape --ai --provider=fireworks",
+    "php shuriken image:scrape --ai --provider=fireworks --model=accounts/fireworks/models/mixtral-8x7b-instruct-hf",
+    "php shuriken image:scrape --ai --provider=gemini",
+    "php shuriken image:scrape --ai --provider=gemini --concurrency=10",
+    "php shuriken image:scrape --ai --provider=gemini-cli",
+    "php shuriken image:scrape --ai --provider=grok",
+    "php shuriken image:scrape --ai --provider=groq",
+    "php shuriken image:scrape --ai --provider=groq --concurrency=5",
+    "php shuriken image:scrape --ai --provider=groq --model=mixtral-8x7b-32768",
+    "php shuriken image:scrape --ai --provider=kimi",
+    "php shuriken image:scrape --ai --provider=lmstudio",
+    "php shuriken image:scrape --ai --provider=mistral",
+    "php shuriken image:scrape --ai --provider=mistral --concurrency=10",
+    "php shuriken image:scrape --ai --provider=myserver",
+    "php shuriken image:scrape --ai --provider=novita",
+    "php shuriken image:scrape --ai --provider=ollama --model=gemma3:1b",
+    "php shuriken image:scrape --ai --provider=ollama --model=gemma4:2b --concurrency=3",
+    "php shuriken image:scrape --ai --provider=openai",
+    "php shuriken image:scrape --ai --provider=openai --keywords=\"resep\"",
+    "php shuriken image:scrape --ai --provider=openai --model=gpt-4o",
+    "php shuriken image:scrape --ai --provider=openrouter",
+    "php shuriken image:scrape --ai --provider=openrouter --model=anthropic/claude-3-haiku",
+    "php shuriken image:scrape --ai --provider=openrouter --model=meta-llama/llama-3.1-70b-instruct",
+    "php shuriken image:scrape --ai --provider=openrouter \\",
+    "php shuriken image:scrape --ai --provider=perplexity",
+    "php shuriken image:scrape --ai --provider=siliconflow",
+    "php shuriken image:scrape --ai --provider=siliconflow --model=deepseek-ai/DeepSeek-V3",
+    "php shuriken image:scrape --ai --provider=together",
+    "php shuriken image:scrape --keywords=\"anime pfp\" --template=pfp",
+    "php shuriken image:scrape --keywords=\"best gaming chair\" --ai --prompt=roundup",
+    "php shuriken image:scrape --keywords=\"cara investasi saham\" --ai --prompt=guide",
+    "php shuriken image:scrape --keywords=\"cara membuat kue\" --ai --prompt=tutorial",
+    "php shuriken image:scrape --keywords=\"foto\" --image_count=35 --execute_javascript",
+    "php shuriken image:scrape --keywords=\"foto\" --image_count=9",
+    "php shuriken image:scrape --keywords=\"iPhone vs Samsung\" --ai --prompt=comparison",
+    "php shuriken image:scrape --keywords=\"keyword premium\" --ai --provider=claude-cli",
+    "php shuriken image:scrape --keywords=\"keyword\" --images_txt",
+    "php shuriken image:scrape --keywords=\"laptop gaming\" --ai --prompt=review",
+    "php shuriken image:scrape --keywords=\"nasi goreng\" --ai --provider=deepseek --prompt=recipe",
+    "php shuriken image:scrape --keywords=\"resep ayam goreng\"",
+    "php shuriken image:scrape --keywords=\"resep ayam,resep ikan\"",
+    "php shuriken image:scrape --keywords=\"resep ayam,resep ikan,resep sapi\"",
+    "php shuriken image:scrape --keywords=\"resep masak\" --ai --provider=deepseek",
+    "php shuriken image:scrape --keywords=\"resep masak\" --ai --provider=groq",
+    "php shuriken image:scrape --keywords=\"resep masak\" --concurrency=20 --ai --provider=groq",
+    "php shuriken image:scrape --keywords=\"resep\" --clear_data",
+    "php shuriken image:scrape --keywords=\"resepi\" --max=1000",
+    "php shuriken image:scrape --keywords=\"resepi\" --max=1000 --ai --provider=gemini",
+    "php shuriken image:scrape --keywords=\"resepi\" --max=1000 --no_suggest",
+    "php shuriken image:scrape --keywords=\"test\" --no_expand",
+    "php shuriken image:scrape --keywords=\"test\" --proxy=http://127.0.0.1:8080",
+    "php shuriken image:scrape --keywords=\"tips diet\" --ai --prompt=faq",
+    "php shuriken image:scrape --keywords=\"tips diet\" --ai --provider=groq --prompt=list",
+    "php shuriken image:scrape --keywords=\"wallpaper\" \\",
+    "php shuriken image:scrape --keywords_txt",
+    "php shuriken image:scrape --keywords_txt --ai --provider=groq \\",
+    "php shuriken image:scrape --keywords_txt --images_txt",
+    "php shuriken image:scrape --keywords_txt --template=gallery --image_count=9",
+    "php shuriken image:scrape --keywords_txt --template=nama-template",
+    "php shuriken image:scrape --keywords_txt --template=pfp",
+    "php shuriken image:scrape --language=id --country=id --concurrency=20",
+    "php shuriken image:scrape --trends=id",
+    "php shuriken image:scrape --trends=id --ai --prompt=news",
+    "php shuriken image:scrape --trends=id --ai --provider=groq",
+    "php shuriken image:scrape --trends=id --clear_data --ai --provider=deepseek",
+    "php shuriken image:scrape --trends=id --max=100 --ai --provider=groq",
+    "php shuriken image:scrape --trends=id --max=1000 --ai --provider=deepseek",
+    "php shuriken image:scrape --trends=id --max=500 \\",
+    "php shuriken image:scrape --trends=us",
+    "php shuriken image:scrape [options]",
+    "php shuriken image:scrape \\",
+    "php shuriken list",
+    "php shuriken mcp:serve",
+    "php shuriken mcp:serve` sebagai subprocess, lalu berkomunikasi via stdin/stdout. Debug log ditulis ke stderr (tidak mengganggu protokol).",
+    "php shuriken omakase",
+    "php shuriken omakase` adalah tombol ajaib di mana Shuriken akan mengeksekusi operasi otomatis penuh dari A-Z tanpa Anda harus mengetik perintah berkali-kali.",
+    "php shuriken omakase`, silakan langsung diseduh kopinya sembari menunggu keajaiban selesai.",
+    "php shuriken post:publish --site=myblog",
+    "php shuriken post:publish --site=myblog --limit=10 --status=draft",
+    "php shuriken post:publish --site=myblog --limit=100 --start=2024-01-01 --end=2024-12-31",
+    "php shuriken post:publish --site=myblog --limit=500",
+    "php shuriken post:publish --site=myblog --start=2024-01-01 --end=2024-06-30",
+    "php shuriken post:publish --site=umroh",
+    "php shuriken post:publish --site={name}",
+    "php shuriken prompt add properti \"Write a property listing post about {{keyword}} in {{tone}} tone, language {{language}}_{{country}}, HTML format. Start with an introductory p. For each feature use an h2, img with alt tag, and p. End with a Contact h2. Do not include h1. Minimum 400 words.\"",
+    "php shuriken prompt add {name} {template}",
+    "php shuriken prompt list",
+    "php shuriken prompt remove properti",
+    "php shuriken prompt remove {name}",
+    "php shuriken site add mapof cloudflare-pages {account_id} mapof-info {api_token}",
+    "php shuriken site add myblog github-pages budisetiawan myblog-site ghp_xxxxxxxxxxxx",
+    "php shuriken site add myblog netlify abc123-site-id token123",
+    "php shuriken site add myblog wordpress https://myblog.com admin \"app-password\"",
+    "php shuriken site add myblog wordpress https://myblog.com admin \"xxxx xxxx xxxx xxxx xxxx xxxx\"",
+    "php shuriken site add mycfpages cloudflare-pages {account_id} {project_name} {api_token}",
+    "php shuriken site add mygithub github-pages {owner} {repo} {token}",
+    "php shuriken site add mynetlify netlify {site_id} {api_token}",
+    "php shuriken site add mysite cloudflare-pages {account_id} {project_name} {api_token}",
+    "php shuriken site add mysite github-pages {owner} {repo} {token}",
+    "php shuriken site add mysite netlify {site_id} {api_token}",
+    "php shuriken site add mysite surge mysite.surge.sh {token}",
+    "php shuriken site add mysite vercel {project_name} {api_token}",
+    "php shuriken site add mysite vercel {project_name} {api_token} {team_id}",
+    "php shuriken site add mysurge surge mysite.surge.sh {token}",
+    "php shuriken site add myvercel vercel {project_name} {api_token}",
+    "php shuriken site add myvercel vercel {project_name} {api_token} {team_id}",
+    "php shuriken site add nick cloudflare-pages {account_id} nickname-ideas {api_token}",
+    "php shuriken site add nick cloudflare-pages {account_id} nickname-ideas {api_token}`",
+    "php shuriken site add nick github-pages {owner} {repo} {token}`",
+    "php shuriken site add nick netlify {site_id} {api_token}`",
+    "php shuriken site add nick surge nickname-ideas.surge.sh {token}`",
+    "php shuriken site add nick vercel nickname-ideas {api_token}`",
+    "php shuriken site add pfp cloudflare-pages {account_id} aesthetic-pfp {api_token}",
+    "php shuriken site add resep cloudflare-pages {account_id} resep-nusantara {api_token}",
+    "php shuriken site add resep cloudflare-pages {account_id} resep-nusantara {api_token}`",
+    "php shuriken site add resep github-pages {owner} {repo} {token}`",
+    "php shuriken site add resep netlify {site_id} {api_token}`",
+    "php shuriken site add resep surge resep-nusantara.surge.sh {token}`",
+    "php shuriken site add resep vercel resep-nusantara {api_token}`",
+    "php shuriken site add review cloudflare-pages {account_id} review-produk {api_token}",
+    "php shuriken site add umroh cloudflare-pages {account_id} umroh-agen {api_token}",
+    "php shuriken site add umroh wordpress https://agenumroh.com admin \"xxxx xxxx xxxx xxxx\"",
+    "php shuriken site add worksheets cloudflare-pages {account_id} free-printable-worksheets {api_token}",
+    "php shuriken site add {name} cloudflare-pages {account_id} {project_name} {api_token}",
+    "php shuriken site add {name} github-pages {owner} {repo} {token}",
+    "php shuriken site add {name} netlify {site_id} {api_token}",
+    "php shuriken site add {name} surge {domain} {token}",
+    "php shuriken site add {name} vercel {project_name} {api_token} [team_id]",
+    "php shuriken site add {name} wordpress {url} {username} {password}",
+    "php shuriken site list",
+    "php shuriken site remove myblog",
+    "php shuriken site test myblog",
+    "php shuriken site test mysite",
+    "php shuriken site:deploy --site=mapof",
+    "php shuriken site:deploy --site=myblog --theme=five-dark",
+    "php shuriken site:deploy --site=mycfpages --theme=one-dark",
+    "php shuriken site:deploy --site=mynetlify",
+    "php shuriken site:deploy --site=mynetlify --theme=five-dark",
+    "php shuriken site:deploy --site=mynetlify --zip=exports/html-2.zip",
+    "php shuriken site:deploy --site=mysite",
+    "php shuriken site:deploy --site=mysite --theme=five-dark",
+    "php shuriken site:deploy --site=nick",
+    "php shuriken site:deploy --site=pfp",
+    "php shuriken site:deploy --site=resep",
+    "php shuriken site:deploy --site=review",
+    "php shuriken site:deploy --site=umroh",
+    "php shuriken site:deploy --site=worksheets",
+    "php shuriken site:deploy --site={name}",
+    "php shuriken token add cerebras csk-...",
+    "php shuriken token add cerebras csk_...",
+    "php shuriken token add claude sk-ant-...",
+    "php shuriken token add claude sk-ant-XXXXXXXXX",
+    "php shuriken token add deepseek sk-...",
+    "php shuriken token add deepseek sk-XXXXXXXXX",
+    "php shuriken token add fireworks fw_...",
+    "php shuriken token add gemini AIza...",
+    "php shuriken token add gemini AIza... # fallback 1",
+    "php shuriken token add gemini AIzaSy...",
+    "php shuriken token add gemini AIzaSyXXXXXXXX",
+    "php shuriken token add grok xai-...",
+    "php shuriken token add groq gsk_...",
+    "php shuriken token add groq sk-... # cepat",
+    "php shuriken token add groq token_kedua_akun_adik`",
+    "php shuriken token add groq token_ketiga`",
+    "php shuriken token add groq token_pertama`",
+    "php shuriken token add groq {api_token}",
+    "php shuriken token add kimi sk-...",
+    "php shuriken token add mistral ...",
+    "php shuriken token add myserver sk-xxx --base_url=https://my-ai.com/v1 --model=my-model",
+    "php shuriken token add novita ...",
+    "php shuriken token add openai sk-... # fallback 2",
+    "php shuriken token add openai sk-proj-...",
+    "php shuriken token add openai sk-proj-abc123",
+    "php shuriken token add openai sk-token-1",
+    "php shuriken token add openai sk-token-2",
+    "php shuriken token add openai sk-token-3",
+    "php shuriken token add openrouter sk-or-...",
+    "php shuriken token add perplexity pplx-...",
+    "php shuriken token add siliconflow sk-...",
+    "php shuriken token add together ...",
+    "php shuriken token add {provider} {token}",
+    "php shuriken token add` untuk menghindari rate limit tanpa harus upgrade plan",
+    "php shuriken token list",
+    "php shuriken token remove openai sk-proj-abc123",
+    "php shuriken token remove {provider} {token}",
+    "php shuriken token test gemini",
+    "php shuriken token test openai",
+    "php shuriken token test openai sk-proj-abc123",
+    "php shuriken token test {provider}",
+    "php shuriken token test {provider} {token}",
+    "php shuriken` Ditemukan\\n\")",
+    "php shuriken`.\\n\")"
+  ],
+  "total_matches": 343,
+  "matches": [
+    {
+      "file": ".github/workflows/cek.yml",
+      "line": 1,
+      "command": "PHP Shuriken Commands"
+    },
+    {
+      "file": ".github/workflows/cek.yml",
+      "line": 26,
+      "command": "php shuriken Commands"
+    },
+    {
+      "file": ".github/workflows/cek.yml",
+      "line": 101,
+      "command": "php shuriken` Ditemukan\\n\")"
+    },
+    {
+      "file": ".github/workflows/cek.yml",
+      "line": 103,
+      "command": "php shuriken`.\\n\")"
+    },
+    {
+      "file": ".github/workflows/live.yml",
+      "line": 27,
+      "command": "php shuriken omakase"
+    },
+    {
+      "file": ".github/workflows/run.yml",
+      "line": 30,
+      "command": "php shuriken omakase"
+    },
+    {
+      "file": "./shuriken/README.md",
+      "line": 16,
+      "command": "php shuriken image:scrape --keywords=\"resepi\" --max=1000"
+    },
+    {
+      "file": "./shuriken/README.md",
+      "line": 17,
+      "command": "php shuriken image:scrape --keywords=\"resepi\" --max=1000 --ai --provider=gemini"
+    },
+    {
+      "file": "./shuriken/README.md",
+      "line": 18,
+      "command": "php shuriken image:scrape --keywords=\"resepi\" --max=1000 --no_suggest"
+    },
+    {
+      "file": "./shuriken/docs/md/README.md",
+      "line": 75,
+      "command": "php shuriken omakase"
+    },
+    {
+      "file": "./shuriken/docs/md/README.md",
+      "line": 78,
+      "command": "php shuriken image:scrape --keywords=\"resep masak\" --ai --provider=deepseek"
+    },
+    {
+      "file": "./shuriken/docs/md/README.md",
+      "line": 81,
+      "command": "php shuriken image:scrape --keywords=\"anime pfp\" --template=pfp"
+    },
+    {
+      "file": "./shuriken/docs/md/README.md",
+      "line": 84,
+      "command": "php shuriken image:scrape --keywords=\"keyword\" --images_txt"
+    },
+    {
+      "file": "./shuriken/docs/md/README.md",
+      "line": 87,
+      "command": "php shuriken image:export --platform=html --theme=five-dark"
+    },
+    {
+      "file": "./shuriken/docs/md/README.md",
+      "line": 90,
+      "command": "php shuriken clear:data"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-cost-guide.md",
+      "line": 46,
+      "command": "php shuriken image:scrape --ai --provider=ollama --model=gemma4:2b --concurrency=3"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-cost-guide.md",
+      "line": 55,
+      "command": "php shuriken image:scrape --ai --provider=groq --concurrency=5"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-cost-guide.md",
+      "line": 79,
+      "command": "php shuriken image:scrape --ai --provider=claude-cli"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-cost-guide.md",
+      "line": 80,
+      "command": "php shuriken image:scrape --ai --provider=gemini-cli"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-cost-guide.md",
+      "line": 97,
+      "command": "php shuriken image:scrape --ai --provider=deepseek --concurrency=15"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-cost-guide.md",
+      "line": 106,
+      "command": "php shuriken image:scrape --ai --provider=gemini --concurrency=10"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-cost-guide.md",
+      "line": 114,
+      "command": "php shuriken image:scrape --ai --provider=mistral --concurrency=10"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-cost-guide.md",
+      "line": 128,
+      "command": "php shuriken image:scrape --ai --provider=claude --model=claude-haiku-4-5"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-cost-guide.md",
+      "line": 136,
+      "command": "php shuriken image:scrape --ai --provider=openai"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-cost-guide.md",
+      "line": 149,
+      "command": "php shuriken image:scrape \\"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-cost-guide.md",
+      "line": 158,
+      "command": "php shuriken image:scrape \\"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-cost-guide.md",
+      "line": 172,
+      "command": "php shuriken image:scrape --trends=id --max=1000 --ai --provider=deepseek"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-cost-guide.md",
+      "line": 175,
+      "command": "php shuriken image:scrape --keywords=\"keyword premium\" --ai --provider=claude-cli"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-cost-guide.md",
+      "line": 184,
+      "command": "php shuriken image:scrape --ai --provider=openrouter \\"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-cost-guide.md",
+      "line": 188,
+      "command": "php shuriken image:scrape --ai --provider=openrouter \\"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-cost-guide.md",
+      "line": 198,
+      "command": "php shuriken token add` untuk menghindari rate limit tanpa harus upgrade plan"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-cost-guide.md",
+      "line": 204,
+      "command": "php shuriken image:scrape --ai --provider=deepseek --prompt=list --image_count=5"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 8,
+      "command": "php shuriken token add openai sk-proj-..."
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 9,
+      "command": "php shuriken token test openai"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 45,
+      "command": "php shuriken token add openai sk-proj-..."
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 48,
+      "command": "php shuriken image:scrape --ai --provider=openai"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 49,
+      "command": "php shuriken image:scrape --ai --provider=openai --model=gpt-4o"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 61,
+      "command": "php shuriken token add gemini AIzaSy..."
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 64,
+      "command": "php shuriken image:scrape --ai --provider=gemini"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 76,
+      "command": "php shuriken token add claude sk-ant-..."
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 79,
+      "command": "php shuriken image:scrape --ai --provider=claude"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 80,
+      "command": "php shuriken image:scrape --ai --provider=claude --model=claude-sonnet-4-6"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 92,
+      "command": "php shuriken token add deepseek sk-..."
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 95,
+      "command": "php shuriken image:scrape --ai --provider=deepseek"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 109,
+      "command": "php shuriken token add groq gsk_..."
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 112,
+      "command": "php shuriken image:scrape --ai --provider=groq"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 126,
+      "command": "php shuriken token add openrouter sk-or-..."
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 129,
+      "command": "php shuriken image:scrape --ai --provider=openrouter"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 130,
+      "command": "php shuriken image:scrape --ai --provider=openrouter --model=anthropic/claude-3-haiku"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 142,
+      "command": "php shuriken token add kimi sk-..."
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 145,
+      "command": "php shuriken image:scrape --ai --provider=kimi"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 157,
+      "command": "php shuriken token add grok xai-..."
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 160,
+      "command": "php shuriken image:scrape --ai --provider=grok"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 172,
+      "command": "php shuriken token add mistral ..."
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 175,
+      "command": "php shuriken image:scrape --ai --provider=mistral"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 187,
+      "command": "php shuriken token add together ..."
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 190,
+      "command": "php shuriken image:scrape --ai --provider=together"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 202,
+      "command": "php shuriken token add perplexity pplx-..."
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 205,
+      "command": "php shuriken image:scrape --ai --provider=perplexity"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 219,
+      "command": "php shuriken token add fireworks fw_..."
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 222,
+      "command": "php shuriken image:scrape --ai --provider=fireworks"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 223,
+      "command": "php shuriken image:scrape --ai --provider=fireworks --model=accounts/fireworks/models/mixtral-8x7b-instruct-hf"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 237,
+      "command": "php shuriken token add cerebras csk-..."
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 240,
+      "command": "php shuriken image:scrape --ai --provider=cerebras"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 254,
+      "command": "php shuriken token add siliconflow sk-..."
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 257,
+      "command": "php shuriken image:scrape --ai --provider=siliconflow"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 258,
+      "command": "php shuriken image:scrape --ai --provider=siliconflow --model=deepseek-ai/DeepSeek-V3"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 272,
+      "command": "php shuriken token add novita ..."
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 275,
+      "command": "php shuriken image:scrape --ai --provider=novita"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 295,
+      "command": "php shuriken image:scrape --ai --provider=ollama --model=gemma3:1b"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 314,
+      "command": "php shuriken image:scrape --ai --provider=ollama --model=gemma3:1b"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 327,
+      "command": "php shuriken image:scrape --ai --provider=lmstudio"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 346,
+      "command": "php shuriken image:scrape --ai --provider=claude-cli"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 363,
+      "command": "php shuriken image:scrape --ai --provider=gemini-cli"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 374,
+      "command": "php shuriken token add myserver sk-xxx --base_url=https://my-ai.com/v1 --model=my-model"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 377,
+      "command": "php shuriken image:scrape --ai --provider=myserver"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 380,
+      "command": "php shuriken token list"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 408,
+      "command": "php shuriken image:scrape --ai --provider=openai --model=gpt-4o"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 409,
+      "command": "php shuriken image:scrape --ai --provider=groq --model=mixtral-8x7b-32768"
+    },
+    {
+      "file": "./shuriken/docs/md/ai-providers.md",
+      "line": 410,
+      "command": "php shuriken image:scrape --ai --provider=openrouter --model=meta-llama/llama-3.1-70b-instruct"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-affiliate-shopee.md",
+      "line": 53,
+      "command": "php shuriken image:scrape \\"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-affiliate-shopee.md",
+      "line": 97,
+      "command": "php shuriken site add review cloudflare-pages {account_id} review-produk {api_token}"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-affiliate-shopee.md",
+      "line": 100,
+      "command": "php shuriken image:export \\"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-affiliate-shopee.md",
+      "line": 107,
+      "command": "php shuriken site:deploy --site=review"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-bisnis-lokal.md",
+      "line": 74,
+      "command": "php shuriken image:scrape \\"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-bisnis-lokal.md",
+      "line": 93,
+      "command": "php shuriken token add groq gsk_..."
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-bisnis-lokal.md",
+      "line": 111,
+      "command": "php shuriken image:scrape \\"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-bisnis-lokal.md",
+      "line": 131,
+      "command": "php shuriken site add umroh cloudflare-pages {account_id} umroh-agen {api_token}"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-bisnis-lokal.md",
+      "line": 139,
+      "command": "php shuriken image:export \\"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-bisnis-lokal.md",
+      "line": 149,
+      "command": "php shuriken site:deploy --site=umroh"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-bisnis-lokal.md",
+      "line": 185,
+      "command": "php shuriken site add umroh wordpress https://agenumroh.com admin \"xxxx xxxx xxxx xxxx\""
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-bisnis-lokal.md",
+      "line": 194,
+      "command": "php shuriken post:publish --site=umroh"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-map-of.md",
+      "line": 62,
+      "command": "php shuriken image:scrape \\"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-map-of.md",
+      "line": 121,
+      "command": "php shuriken site add mapof cloudflare-pages {account_id} mapof-info {api_token}"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-map-of.md",
+      "line": 124,
+      "command": "php shuriken image:export \\"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-map-of.md",
+      "line": 131,
+      "command": "php shuriken site:deploy --site=mapof"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-map-of.md",
+      "line": 163,
+      "command": "php shuriken image:export --platform=html --theme=six --site=mapof --chunk=500"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-map-of.md",
+      "line": 190,
+      "command": "php shuriken image:scrape \\"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-nickname-tier1.md",
+      "line": 60,
+      "command": "php shuriken image:scrape \\"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-nickname-tier1.md",
+      "line": 86,
+      "command": "php shuriken token add groq gsk_..."
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-nickname-tier1.md",
+      "line": 87,
+      "command": "php shuriken token add cerebras csk_..."
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-nickname-tier1.md",
+      "line": 88,
+      "command": "php shuriken token add openrouter sk-or-..."
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-nickname-tier1.md",
+      "line": 89,
+      "command": "php shuriken token add gemini AIza..."
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-nickname-tier1.md",
+      "line": 121,
+      "command": "php shuriken site add nick cloudflare-pages {account_id} nickname-ideas {api_token}`"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-nickname-tier1.md",
+      "line": 122,
+      "command": "php shuriken site add nick vercel nickname-ideas {api_token}`"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-nickname-tier1.md",
+      "line": 123,
+      "command": "php shuriken site add nick netlify {site_id} {api_token}`"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-nickname-tier1.md",
+      "line": 124,
+      "command": "php shuriken site add nick github-pages {owner} {repo} {token}`"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-nickname-tier1.md",
+      "line": 125,
+      "command": "php shuriken site add nick surge nickname-ideas.surge.sh {token}`"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-nickname-tier1.md",
+      "line": 129,
+      "command": "php shuriken site add nick cloudflare-pages {account_id} nickname-ideas {api_token}"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-nickname-tier1.md",
+      "line": 132,
+      "command": "php shuriken image:export \\"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-nickname-tier1.md",
+      "line": 139,
+      "command": "php shuriken site:deploy --site=nick"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-nickname-tier1.md",
+      "line": 174,
+      "command": "php shuriken image:export --platform=html --theme=six --site=nick --chunk=500"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-nickname-tier1.md",
+      "line": 207,
+      "command": "php shuriken image:scrape \\"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-pfp.md",
+      "line": 60,
+      "command": "php shuriken image:scrape \\"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-pfp.md",
+      "line": 109,
+      "command": "php shuriken site add pfp cloudflare-pages {account_id} aesthetic-pfp {api_token}"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-pfp.md",
+      "line": 112,
+      "command": "php shuriken image:export \\"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-pfp.md",
+      "line": 119,
+      "command": "php shuriken site:deploy --site=pfp"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-pfp.md",
+      "line": 151,
+      "command": "php shuriken image:export --platform=html --theme=eight --site=pfp --chunk=500"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-printable.md",
+      "line": 78,
+      "command": "php shuriken image:scrape \\"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-printable.md",
+      "line": 119,
+      "command": "php shuriken site add worksheets cloudflare-pages {account_id} free-printable-worksheets {api_token}"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-printable.md",
+      "line": 122,
+      "command": "php shuriken image:export \\"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-printable.md",
+      "line": 129,
+      "command": "php shuriken site:deploy --site=worksheets"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-printable.md",
+      "line": 163,
+      "command": "php shuriken image:export --platform=html --theme=one --site=worksheets --chunk=500"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-resep-adsense.md",
+      "line": 52,
+      "command": "php shuriken image:scrape \\"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-resep-adsense.md",
+      "line": 78,
+      "command": "php shuriken token add groq gsk_..."
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-resep-adsense.md",
+      "line": 79,
+      "command": "php shuriken token add cerebras csk_..."
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-resep-adsense.md",
+      "line": 80,
+      "command": "php shuriken token add openrouter sk-or-..."
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-resep-adsense.md",
+      "line": 81,
+      "command": "php shuriken token add gemini AIza..."
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-resep-adsense.md",
+      "line": 90,
+      "command": "php shuriken image:export \\"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-resep-adsense.md",
+      "line": 103,
+      "command": "php shuriken site add resep cloudflare-pages {account_id} resep-nusantara {api_token}`"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-resep-adsense.md",
+      "line": 104,
+      "command": "php shuriken site add resep vercel resep-nusantara {api_token}`"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-resep-adsense.md",
+      "line": 105,
+      "command": "php shuriken site add resep netlify {site_id} {api_token}`"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-resep-adsense.md",
+      "line": 106,
+      "command": "php shuriken site add resep github-pages {owner} {repo} {token}`"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-resep-adsense.md",
+      "line": 107,
+      "command": "php shuriken site add resep surge resep-nusantara.surge.sh {token}`"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-resep-adsense.md",
+      "line": 112,
+      "command": "php shuriken site add resep cloudflare-pages {account_id} resep-nusantara {api_token}"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-resep-adsense.md",
+      "line": 114,
+      "command": "php shuriken image:export --platform=html --theme=five \\"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-resep-adsense.md",
+      "line": 117,
+      "command": "php shuriken site:deploy --site=resep"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-resep-adsense.md",
+      "line": 145,
+      "command": "php shuriken image:export --platform=html --theme=five --site=resep"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-resep-adsense.md",
+      "line": 146,
+      "command": "php shuriken site:deploy --site=resep"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-resep-adsense.md",
+      "line": 185,
+      "command": "php shuriken image:scrape --keywords_txt --ai --provider=groq \\"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-resep-adsense.md",
+      "line": 189,
+      "command": "php shuriken image:scrape --keywords_txt --ai --provider=groq \\"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-resep-adsense.md",
+      "line": 193,
+      "command": "php shuriken image:scrape --keywords_txt --ai --provider=groq \\"
+    },
+    {
+      "file": "./shuriken/docs/md/case-study-resep-adsense.md",
+      "line": 227,
+      "command": "php shuriken image:export --platform=html --theme=five --site=resep --chunk=500"
+    },
+    {
+      "file": "./shuriken/docs/md/configuration.md",
+      "line": 32,
+      "command": "php shuriken token add openai sk-proj-..."
+    },
+    {
+      "file": "./shuriken/docs/md/configuration.md",
+      "line": 33,
+      "command": "php shuriken token add groq gsk_..."
+    },
+    {
+      "file": "./shuriken/docs/md/configuration.md",
+      "line": 34,
+      "command": "php shuriken token list"
+    },
+    {
+      "file": "./shuriken/docs/md/configuration.md",
+      "line": 117,
+      "command": "php shuriken image:scrape --language=id --country=id --concurrency=20"
+    },
+    {
+      "file": "./shuriken/docs/md/custom-templates.md",
+      "line": 34,
+      "command": "php shuriken image:scrape --keywords_txt --template=nama-template"
+    },
+    {
+      "file": "./shuriken/docs/md/custom-templates.md",
+      "line": 119,
+      "command": "php shuriken image:scrape --keywords_txt --template=gallery --image_count=9"
+    },
+    {
+      "file": "./shuriken/docs/md/export-platforms.md",
+      "line": 21,
+      "command": "php shuriken image:export --platform=wordpress"
+    },
+    {
+      "file": "./shuriken/docs/md/export-platforms.md",
+      "line": 47,
+      "command": "php shuriken image:export --platform=blogger"
+    },
+    {
+      "file": "./shuriken/docs/md/export-platforms.md",
+      "line": 64,
+      "command": "php shuriken image:export --platform=hugo"
+    },
+    {
+      "file": "./shuriken/docs/md/export-platforms.md",
+      "line": 100,
+      "command": "php shuriken image:export --platform=csv"
+    },
+    {
+      "file": "./shuriken/docs/md/export-platforms.md",
+      "line": 127,
+      "command": "php shuriken image:export --platform=native"
+    },
+    {
+      "file": "./shuriken/docs/md/export-platforms.md",
+      "line": 149,
+      "command": "php shuriken image:export --platform=html --theme=five-dark"
+    },
+    {
+      "file": "./shuriken/docs/md/export-platforms.md",
+      "line": 251,
+      "command": "php shuriken image:export --platform=wordpress --chunk=1000"
+    },
+    {
+      "file": "./shuriken/docs/md/export-platforms.md",
+      "line": 260,
+      "command": "php shuriken image:export --platform=wordpress \\"
+    },
+    {
+      "file": "./shuriken/docs/md/faq.md",
+      "line": 8,
+      "command": "php shuriken omakase` adalah tombol ajaib di mana Shuriken akan mengeksekusi operasi otomatis penuh dari A-Z tanpa Anda harus mengetik perintah berkali-kali."
+    },
+    {
+      "file": "./shuriken/docs/md/faq.md",
+      "line": 16,
+      "command": "php shuriken omakase`, silakan langsung diseduh kopinya sembari menunggu keajaiban selesai."
+    },
+    {
+      "file": "./shuriken/docs/md/faq.md",
+      "line": 27,
+      "command": "php shuriken clear:data` (Awas ini mereset total seluruh database dari nol)."
+    },
+    {
+      "file": "./shuriken/docs/md/faq.md",
+      "line": 66,
+      "command": "php shuriken token add groq token_pertama`"
+    },
+    {
+      "file": "./shuriken/docs/md/faq.md",
+      "line": 67,
+      "command": "php shuriken token add groq token_kedua_akun_adik`"
+    },
+    {
+      "file": "./shuriken/docs/md/faq.md",
+      "line": 68,
+      "command": "php shuriken token add groq token_ketiga`"
+    },
+    {
+      "file": "./shuriken/docs/md/html-themes.md",
+      "line": 8,
+      "command": "php shuriken image:export --platform=html --theme=five-dark"
+    },
+    {
+      "file": "./shuriken/docs/md/html-themes.md",
+      "line": 9,
+      "command": "php shuriken image:export --platform=html --theme=random"
+    },
+    {
+      "file": "./shuriken/docs/md/html-themes.md",
+      "line": 10,
+      "command": "php shuriken image:export --platform=html --theme=eight-mini --site_name=\"Foto Blog\""
+    },
+    {
+      "file": "./shuriken/docs/md/html-themes.md",
+      "line": 24,
+      "command": "php shuriken image:export --platform=html --theme=random"
+    },
+    {
+      "file": "./shuriken/docs/md/installation.md",
+      "line": 39,
+      "command": "php shuriken token add openai sk-proj-..."
+    },
+    {
+      "file": "./shuriken/docs/md/installation.md",
+      "line": 40,
+      "command": "php shuriken token add gemini AIzaSy..."
+    },
+    {
+      "file": "./shuriken/docs/md/installation.md",
+      "line": 48,
+      "command": "php shuriken --version"
+    },
+    {
+      "file": "./shuriken/docs/md/installation.md",
+      "line": 49,
+      "command": "php shuriken list"
+    },
+    {
+      "file": "./shuriken/docs/md/monetization.md",
+      "line": 33,
+      "command": "php shuriken image:export --platform=html`, kode script otomatis akan disuntikkan ke seluruh ribuan halaman artikel HTML yang ter-generate. Semua template Shuriken (Five, Galih, Shuriken, dll) semua mematuhi sistem *slot ads* ini."
+    },
+    {
+      "file": "./shuriken/docs/md/quick-start.md",
+      "line": 8,
+      "command": "php shuriken omakase"
+    },
+    {
+      "file": "./shuriken/docs/md/quick-start.md",
+      "line": 23,
+      "command": "php shuriken image:scrape --keywords=\"resep ayam,resep ikan\""
+    },
+    {
+      "file": "./shuriken/docs/md/quick-start.md",
+      "line": 28,
+      "command": "php shuriken image:scrape --keywords_txt"
+    },
+    {
+      "file": "./shuriken/docs/md/quick-start.md",
+      "line": 33,
+      "command": "php shuriken image:scrape --trends=id"
+    },
+    {
+      "file": "./shuriken/docs/md/quick-start.md",
+      "line": 38,
+      "command": "php shuriken image:scrape --keywords=\"resep masak\" --ai --provider=deepseek"
+    },
+    {
+      "file": "./shuriken/docs/md/quick-start.md",
+      "line": 43,
+      "command": "php shuriken image:scrape --keywords=\"resep masak\" --concurrency=20 --ai --provider=groq"
+    },
+    {
+      "file": "./shuriken/docs/md/quick-start.md",
+      "line": 48,
+      "command": "php shuriken token add deepseek sk-..."
+    },
+    {
+      "file": "./shuriken/docs/md/quick-start.md",
+      "line": 49,
+      "command": "php shuriken token add groq gsk_..."
+    },
+    {
+      "file": "./shuriken/docs/md/quick-start.md",
+      "line": 59,
+      "command": "php shuriken image:export --platform=wordpress"
+    },
+    {
+      "file": "./shuriken/docs/md/quick-start.md",
+      "line": 64,
+      "command": "php shuriken image:export --platform=html --theme=five-dark --site_name=\"Blog Resep\""
+    },
+    {
+      "file": "./shuriken/docs/md/quick-start.md",
+      "line": 70,
+      "command": "php shuriken image:export --platform=$platform"
+    },
+    {
+      "file": "./shuriken/docs/md/quick-start.md",
+      "line": 82,
+      "command": "php shuriken image:scrape \\"
+    },
+    {
+      "file": "./shuriken/docs/md/quick-start.md",
+      "line": 91,
+      "command": "php shuriken image:export \\"
+    },
+    {
+      "file": "./shuriken/docs/md/quick-start.md",
+      "line": 97,
+      "command": "php shuriken image:export \\"
+    },
+    {
+      "file": "./shuriken/docs/md/quick-start.md",
+      "line": 104,
+      "command": "php shuriken clear:data"
+    },
+    {
+      "file": "./shuriken/docs/md/quick-start.md",
+      "line": 113,
+      "command": "php shuriken image:scrape \\"
+    },
+    {
+      "file": "./shuriken/docs/md/quick-start.md",
+      "line": 121,
+      "command": "php shuriken image:export --platform=wordpress --chunk=1000"
+    },
+    {
+      "file": "./shuriken/docs/md/quick-start.md",
+      "line": 136,
+      "command": "php shuriken site add myblog wordpress https://myblog.com admin \"app-password\""
+    },
+    {
+      "file": "./shuriken/docs/md/quick-start.md",
+      "line": 139,
+      "command": "php shuriken site add mysite netlify {site_id} {api_token}"
+    },
+    {
+      "file": "./shuriken/docs/md/quick-start.md",
+      "line": 142,
+      "command": "php shuriken site add mysite cloudflare-pages {account_id} {project_name} {api_token}"
+    },
+    {
+      "file": "./shuriken/docs/md/quick-start.md",
+      "line": 145,
+      "command": "php shuriken site test myblog"
+    },
+    {
+      "file": "./shuriken/docs/md/quick-start.md",
+      "line": 151,
+      "command": "php shuriken post:publish --site=myblog"
+    },
+    {
+      "file": "./shuriken/docs/md/quick-start.md",
+      "line": 157,
+      "command": "php shuriken post:publish --site=myblog --limit=100 --start=2024-01-01 --end=2024-12-31"
+    },
+    {
+      "file": "./shuriken/docs/md/quick-start.md",
+      "line": 164,
+      "command": "php shuriken site:deploy --site=mysite"
+    },
+    {
+      "file": "./shuriken/docs/md/quick-start.md",
+      "line": 167,
+      "command": "php shuriken site:deploy --site=mysite --theme=five-dark"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/clear-data.md",
+      "line": 6,
+      "command": "php shuriken clear:data"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/clear-data.md",
+      "line": 32,
+      "command": "php shuriken image:scrape --keywords=\"resep\" --clear_data"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/clear-data.md",
+      "line": 35,
+      "command": "php shuriken image:export --platform=wordpress --clear_post"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-export.md",
+      "line": 6,
+      "command": "php shuriken image:export [options]"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-export.md",
+      "line": 50,
+      "command": "php shuriken image:export --platform=wordpress"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-export.md",
+      "line": 53,
+      "command": "php shuriken image:export --platform=blogger"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-export.md",
+      "line": 56,
+      "command": "php shuriken image:export --platform=hugo"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-export.md",
+      "line": 59,
+      "command": "php shuriken image:export --platform=csv"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-export.md",
+      "line": 62,
+      "command": "php shuriken image:export --platform=native"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-export.md",
+      "line": 65,
+      "command": "php shuriken image:export --platform=html"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-export.md",
+      "line": 72,
+      "command": "php shuriken image:export --platform=html --theme=five-dark"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-export.md",
+      "line": 75,
+      "command": "php shuriken image:export --platform=html --theme=six"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-export.md",
+      "line": 78,
+      "command": "php shuriken image:export --platform=html --theme=eight"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-export.md",
+      "line": 81,
+      "command": "php shuriken image:export --platform=html --theme=random"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-export.md",
+      "line": 84,
+      "command": "php shuriken image:export --platform=html \\"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-export.md",
+      "line": 94,
+      "command": "php shuriken image:export --platform=wordpress \\"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-export.md",
+      "line": 99,
+      "command": "php shuriken image:export --platform=wordpress \\"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-export.md",
+      "line": 107,
+      "command": "php shuriken image:export --platform=wordpress --category=\"Resep Masakan\""
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-export.md",
+      "line": 108,
+      "command": "php shuriken image:export --platform=blogger --category=\"Technology\""
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-export.md",
+      "line": 115,
+      "command": "php shuriken image:export --platform=wordpress --chunk=1000"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-export.md",
+      "line": 118,
+      "command": "php shuriken image:export --platform=html --chunk=500 --theme=five-dark"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-export.md",
+      "line": 125,
+      "command": "php shuriken image:export --platform=wordpress --clear_post"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-export.md",
+      "line": 134,
+      "command": "php shuriken image:export --platform=$platform"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-export.md",
+      "line": 139,
+      "command": "php shuriken image:export --platform=html --theme=$theme"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 6,
+      "command": "php shuriken image:scrape [options]"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 67,
+      "command": "php shuriken image:scrape --keywords_txt --template=pfp"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 92,
+      "command": "php shuriken image:scrape --keywords=\"resep ayam goreng\""
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 95,
+      "command": "php shuriken image:scrape --keywords=\"resep ayam,resep ikan,resep sapi\""
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 98,
+      "command": "php shuriken image:scrape --keywords_txt"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 105,
+      "command": "php shuriken image:scrape --keywords=\"resep masak\" --ai --provider=deepseek"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 108,
+      "command": "php shuriken image:scrape --keywords=\"resep masak\" --ai --provider=groq"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 111,
+      "command": "php shuriken image:scrape --ai --provider=openai --model=gpt-4o"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 114,
+      "command": "php shuriken image:scrape --keywords=\"nasi goreng\" --ai --provider=deepseek --prompt=recipe"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 117,
+      "command": "php shuriken image:scrape --keywords=\"tips diet\" --ai --provider=groq --prompt=list"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 120,
+      "command": "php shuriken image:scrape --keywords=\"laptop gaming\" --ai --prompt=review"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 123,
+      "command": "php shuriken image:scrape --keywords=\"tips diet\" --ai --prompt=faq"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 126,
+      "command": "php shuriken image:scrape --keywords=\"cara membuat kue\" --ai --prompt=tutorial"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 129,
+      "command": "php shuriken image:scrape --keywords=\"iPhone vs Samsung\" --ai --prompt=comparison"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 132,
+      "command": "php shuriken image:scrape --trends=id --ai --prompt=news"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 135,
+      "command": "php shuriken image:scrape --keywords=\"best gaming chair\" --ai --prompt=roundup"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 138,
+      "command": "php shuriken image:scrape --keywords=\"cara investasi saham\" --ai --prompt=guide"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 145,
+      "command": "php shuriken image:scrape --trends=id"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 148,
+      "command": "php shuriken image:scrape --trends=us"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 151,
+      "command": "php shuriken image:scrape --trends=id --max=100 --ai --provider=groq"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 158,
+      "command": "php shuriken image:scrape --trends=id --max=500 \\"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 164,
+      "command": "php shuriken image:scrape --keywords=\"test\" --proxy=http://127.0.0.1:8080"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 171,
+      "command": "php shuriken image:scrape --keywords=\"wallpaper\" \\"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 175,
+      "command": "php shuriken image:scrape --keywords=\"wallpaper\" \\"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 187,
+      "command": "php shuriken image:scrape --keywords_txt --images_txt"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 190,
+      "command": "php shuriken image:scrape --keywords_txt --ai --provider=groq \\"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 200,
+      "command": "php shuriken image:scrape --trends=id --clear_data --ai --provider=deepseek"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 221,
+      "command": "php shuriken image:scrape --keywords_txt"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 233,
+      "command": "php shuriken image:scrape --keywords=\"foto\" --image_count=9"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 236,
+      "command": "php shuriken image:scrape --keywords=\"foto\" --image_count=35 --execute_javascript"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/image-scrape.md",
+      "line": 247,
+      "command": "php shuriken image:scrape --keywords=\"test\" --no_expand"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/mcp-serve.md",
+      "line": 10,
+      "command": "php shuriken mcp:serve"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/mcp-serve.md",
+      "line": 118,
+      "command": "php shuriken mcp:serve` sebagai subprocess, lalu berkomunikasi via stdin/stdout. Debug log ditulis ke stderr (tidak mengganggu protokol)."
+    },
+    {
+      "file": "./shuriken/docs/md/commands/mcp-serve.md",
+      "line": 122,
+      "command": "php shuriken mcp:serve"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/mcp-serve.md",
+      "line": 133,
+      "command": "php shuriken token add groq {api_token}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/mcp-serve.md",
+      "line": 136,
+      "command": "php shuriken site add mysite vercel {project_name} {api_token}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/post-publish.md",
+      "line": 10,
+      "command": "php shuriken post:publish --site={name}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/post-publish.md",
+      "line": 31,
+      "command": "php shuriken post:publish --site=myblog"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/post-publish.md",
+      "line": 34,
+      "command": "php shuriken post:publish --site=myblog --limit=10 --status=draft"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/post-publish.md",
+      "line": 37,
+      "command": "php shuriken post:publish --site=myblog --start=2024-01-01 --end=2024-06-30"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/post-publish.md",
+      "line": 40,
+      "command": "php shuriken post:publish --site=myblog --limit=500"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/post-publish.md",
+      "line": 68,
+      "command": "php shuriken site add myblog wordpress https://myblog.com admin \"app-password\""
+    },
+    {
+      "file": "./shuriken/docs/md/commands/post-publish.md",
+      "line": 71,
+      "command": "php shuriken site test myblog"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/post-publish.md",
+      "line": 74,
+      "command": "php shuriken post:publish --site=myblog"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/prompt.md",
+      "line": 16,
+      "command": "php shuriken prompt list"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/prompt.md",
+      "line": 36,
+      "command": "php shuriken image:scrape --ai --prompt={name}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/prompt.md",
+      "line": 46,
+      "command": "php shuriken prompt add {name} {template}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/prompt.md",
+      "line": 54,
+      "command": "php shuriken prompt add properti \"Write a property listing post about {{keyword}} in {{tone}} tone, language {{language}}_{{country}}, HTML format. Start with an introductory p. For each feature use an h2, img with alt tag, and p. End with a Contact h2. Do not include h1. Minimum 400 words.\""
+    },
+    {
+      "file": "./shuriken/docs/md/commands/prompt.md",
+      "line": 66,
+      "command": "php shuriken prompt remove {name}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/prompt.md",
+      "line": 71,
+      "command": "php shuriken prompt remove properti"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/prompt.md",
+      "line": 209,
+      "command": "php shuriken image:scrape --ai --prompt=review"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/prompt.md",
+      "line": 212,
+      "command": "php shuriken image:scrape --ai --prompt=properti"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site-deploy.md",
+      "line": 10,
+      "command": "php shuriken site:deploy --site={name}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site-deploy.md",
+      "line": 29,
+      "command": "php shuriken image:export --platform=html --theme=five-dark"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site-deploy.md",
+      "line": 30,
+      "command": "php shuriken site:deploy --site=mynetlify"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site-deploy.md",
+      "line": 33,
+      "command": "php shuriken site:deploy --site=mynetlify --theme=five-dark"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site-deploy.md",
+      "line": 36,
+      "command": "php shuriken site:deploy --site=mycfpages --theme=one-dark"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site-deploy.md",
+      "line": 39,
+      "command": "php shuriken site:deploy --site=mynetlify --zip=exports/html-2.zip"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site-deploy.md",
+      "line": 64,
+      "command": "php shuriken site add mysite netlify {site_id} {api_token}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site-deploy.md",
+      "line": 65,
+      "command": "php shuriken site test mysite"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site-deploy.md",
+      "line": 80,
+      "command": "php shuriken site add mysite cloudflare-pages {account_id} {project_name} {api_token}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site-deploy.md",
+      "line": 81,
+      "command": "php shuriken site test mysite"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site-deploy.md",
+      "line": 97,
+      "command": "php shuriken site add mysite vercel {project_name} {api_token}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site-deploy.md",
+      "line": 99,
+      "command": "php shuriken site add mysite vercel {project_name} {api_token} {team_id}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site-deploy.md",
+      "line": 100,
+      "command": "php shuriken site test mysite"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site-deploy.md",
+      "line": 127,
+      "command": "php shuriken site add mysite surge mysite.surge.sh {token}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site-deploy.md",
+      "line": 128,
+      "command": "php shuriken site test mysite"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site-deploy.md",
+      "line": 145,
+      "command": "php shuriken site add mysite github-pages {owner} {repo} {token}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site-deploy.md",
+      "line": 147,
+      "command": "php shuriken site add myblog github-pages budisetiawan myblog-site ghp_xxxxxxxxxxxx"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site-deploy.md",
+      "line": 148,
+      "command": "php shuriken site test myblog"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site-deploy.md",
+      "line": 182,
+      "command": "php shuriken site add myblog netlify abc123-site-id token123"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site-deploy.md",
+      "line": 185,
+      "command": "php shuriken site test myblog"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site-deploy.md",
+      "line": 188,
+      "command": "php shuriken image:scrape --trends=id --ai --provider=groq"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site-deploy.md",
+      "line": 191,
+      "command": "php shuriken site:deploy --site=myblog --theme=five-dark"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site.md",
+      "line": 16,
+      "command": "php shuriken site list"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site.md",
+      "line": 39,
+      "command": "php shuriken site add {name} wordpress {url} {username} {password}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site.md",
+      "line": 42,
+      "command": "php shuriken site add {name} netlify {site_id} {api_token}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site.md",
+      "line": 45,
+      "command": "php shuriken site add {name} cloudflare-pages {account_id} {project_name} {api_token}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site.md",
+      "line": 48,
+      "command": "php shuriken site add {name} vercel {project_name} {api_token} [team_id]"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site.md",
+      "line": 51,
+      "command": "php shuriken site add {name} surge {domain} {token}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site.md",
+      "line": 54,
+      "command": "php shuriken site add {name} github-pages {owner} {repo} {token}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site.md",
+      "line": 64,
+      "command": "php shuriken site remove myblog"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site.md",
+      "line": 74,
+      "command": "php shuriken site test myblog"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site.md",
+      "line": 108,
+      "command": "php shuriken site add myblog wordpress https://myblog.com admin \"xxxx xxxx xxxx xxxx xxxx xxxx\""
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site.md",
+      "line": 119,
+      "command": "php shuriken site add mynetlify netlify {site_id} {api_token}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site.md",
+      "line": 127,
+      "command": "php shuriken site add mycfpages cloudflare-pages {account_id} {project_name} {api_token}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site.md",
+      "line": 135,
+      "command": "php shuriken site add myvercel vercel {project_name} {api_token}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site.md",
+      "line": 137,
+      "command": "php shuriken site add myvercel vercel {project_name} {api_token} {team_id}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site.md",
+      "line": 145,
+      "command": "php shuriken site add mysurge surge mysite.surge.sh {token}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site.md",
+      "line": 160,
+      "command": "php shuriken site add mygithub github-pages {owner} {repo} {token}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site.md",
+      "line": 162,
+      "command": "php shuriken site add myblog github-pages budisetiawan myblog-site ghp_xxxxxxxxxxxx"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site.md",
+      "line": 204,
+      "command": "php shuriken site add myblog wordpress https://myblog.com admin \"app-password\""
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site.md",
+      "line": 207,
+      "command": "php shuriken site test myblog"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site.md",
+      "line": 210,
+      "command": "php shuriken post:publish --site=myblog"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/site.md",
+      "line": 213,
+      "command": "php shuriken site:deploy --site=mynetlify --theme=five-dark"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/token.md",
+      "line": 16,
+      "command": "php shuriken token list"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/token.md",
+      "line": 38,
+      "command": "php shuriken token add {provider} {token}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/token.md",
+      "line": 43,
+      "command": "php shuriken token add openai sk-proj-abc123"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/token.md",
+      "line": 44,
+      "command": "php shuriken token add gemini AIzaSyXXXXXXXX"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/token.md",
+      "line": 45,
+      "command": "php shuriken token add claude sk-ant-XXXXXXXXX"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/token.md",
+      "line": 46,
+      "command": "php shuriken token add deepseek sk-XXXXXXXXX"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/token.md",
+      "line": 58,
+      "command": "php shuriken token remove {provider} {token}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/token.md",
+      "line": 63,
+      "command": "php shuriken token remove openai sk-proj-abc123"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/token.md",
+      "line": 74,
+      "command": "php shuriken token test {provider} {token}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/token.md",
+      "line": 77,
+      "command": "php shuriken token test {provider}"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/token.md",
+      "line": 82,
+      "command": "php shuriken token test openai sk-proj-abc123"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/token.md",
+      "line": 83,
+      "command": "php shuriken token test gemini"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/token.md",
+      "line": 166,
+      "command": "php shuriken token add groq sk-... # cepat"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/token.md",
+      "line": 167,
+      "command": "php shuriken token add gemini AIza... # fallback 1"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/token.md",
+      "line": 168,
+      "command": "php shuriken token add openai sk-... # fallback 2"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/token.md",
+      "line": 178,
+      "command": "php shuriken token add gemini AIzaSy..."
+    },
+    {
+      "file": "./shuriken/docs/md/commands/token.md",
+      "line": 181,
+      "command": "php shuriken image:scrape --ai --keywords=\"resep\""
+    },
+    {
+      "file": "./shuriken/docs/md/commands/token.md",
+      "line": 194,
+      "command": "php shuriken token add openai sk-token-1"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/token.md",
+      "line": 195,
+      "command": "php shuriken token add openai sk-token-2"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/token.md",
+      "line": 196,
+      "command": "php shuriken token add openai sk-token-3"
+    },
+    {
+      "file": "./shuriken/docs/md/commands/token.md",
+      "line": 199,
+      "command": "php shuriken image:scrape --ai --provider=openai --keywords=\"resep\""
+    },
+    {
+      "file": "./.github/workflows/cek.yml",
+      "line": 1,
+      "command": "PHP Shuriken Commands"
+    },
+    {
+      "file": "./.github/workflows/cek.yml",
+      "line": 26,
+      "command": "php shuriken Commands"
+    },
+    {
+      "file": "./.github/workflows/cek.yml",
+      "line": 101,
+      "command": "php shuriken` Ditemukan\\n\")"
+    },
+    {
+      "file": "./.github/workflows/cek.yml",
+      "line": 103,
+      "command": "php shuriken`.\\n\")"
+    },
+    {
+      "file": "./.github/workflows/live.yml",
+      "line": 27,
+      "command": "php shuriken omakase"
+    },
+    {
+      "file": "./.github/workflows/run.yml",
+      "line": 30,
+      "command": "php shuriken omakase"
+    }
+  ]
+}
