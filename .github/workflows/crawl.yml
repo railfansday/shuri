@@ -129,7 +129,6 @@ jobs:
           engine_template = """#!/usr/bin/env python3
           import os
           import re
-          import sys
           import json
           import zlib
           import base64
@@ -315,9 +314,13 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add shuriken_compiled.py shuriken_engine.sqlite dist_shuriken/
+          printf "*.sqlite\n*.sqlite-wal\n*.sqlite-shm\n" >> .gitignore
+          git add .gitignore shuriken_compiled.py dist_shuriken/
           if ! git diff --cached --quiet; then
             git commit -m "⚡ Build 1-file Python Shuriken engine & update portal"
-            git pull --rebase origin main
-            git push
+            git fetch origin main
+            git reset --soft origin/main
+            git add .gitignore shuriken_compiled.py dist_shuriken/
+            git commit -m "⚡ Build 1-file Python Shuriken engine & update portal"
+            git push origin main
           fi
