@@ -1,5 +1,5 @@
 {
-  "unique_commands_count": 242,
+  "unique_commands_count": 243,
   "unique_commands": [
     "PHP Shuriken Commands",
     "php shuriken --version",
@@ -125,6 +125,7 @@
     "php shuriken mcp:serve",
     "php shuriken mcp:serve` sebagai subprocess, lalu berkomunikasi via stdin/stdout. Debug log ditulis ke stderr (tidak mengganggu protokol).",
     "php shuriken omakase",
+    "php shuriken omakase --max=2000",
     "php shuriken omakase` adalah tombol ajaib di mana Shuriken akan mengeksekusi operasi otomatis penuh dari A-Z tanpa Anda harus mengetik perintah berkali-kali.",
     "php shuriken omakase`, silakan langsung diseduh kopinya sembari menunggu keajaiban selesai.",
     "php shuriken post:publish --site=myblog",
@@ -244,8 +245,13 @@
     "php shuriken`.\\n\")",
     "php shuriken`\\n\")"
   ],
-  "total_matches": 351,
+  "total_matches": 353,
   "matches": [
+    {
+      "file": ".github/workflows/10k.yml",
+      "line": 26,
+      "command": "php shuriken omakase --max=2000"
+    },
     {
       "file": ".github/workflows/5000.yml",
       "line": 30,
@@ -295,6 +301,11 @@
       "file": ".github/workflows/run.yml",
       "line": 30,
       "command": "php shuriken omakase"
+    },
+    {
+      "file": "./.github/workflows/10k.yml",
+      "line": 26,
+      "command": "php shuriken omakase --max=2000"
     },
     {
       "file": "./.github/workflows/5000.yml",
