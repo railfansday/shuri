@@ -1,0 +1,39 @@
+name: Scrape Artikel Shuriken 10K (Artifact)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 */6 * * *'
+
+jobs:
+  scrape-10k:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Jalankan Shuriken Target 10.000
+        run: |
+          for i in 1 2 3 4 5; do
+            echo "=== Batch ke-$i dari 5 ==="
+            php shuriken omakase --max=2000
+            sleep 10
+          done
+
+      - name: Upload Hasil ke Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hasil-shuriken-10k-${{ github.run_number }}
+          path: |
+            output/
+            *.json
+            *.html
+          retention-days: 7
+          if-no-files-found: warn
