@@ -1,5 +1,5 @@
 {
-  "unique_commands_count": 242,
+  "unique_commands_count": 243,
   "unique_commands": [
     "PHP Shuriken Commands",
     "php shuriken --version",
@@ -118,6 +118,7 @@
     "php shuriken image:scrape --trends=id --max=1000 --ai --provider=deepseek",
     "php shuriken image:scrape --trends=id --max=500 \\",
     "php shuriken image:scrape --trends=us",
+    "php shuriken image:scrape --trends=us --max=20000",
     "php shuriken image:scrape --trends=us --max=5000",
     "php shuriken image:scrape [options]",
     "php shuriken image:scrape \\",
@@ -244,8 +245,13 @@
     "php shuriken`.\\n\")",
     "php shuriken`\\n\")"
   ],
-  "total_matches": 351,
+  "total_matches": 357,
   "matches": [
+    {
+      "file": ".github/workflows/10k.yml",
+      "line": 26,
+      "command": "php shuriken image:scrape --trends=us --max=20000"
+    },
     {
       "file": ".github/workflows/5000.yml",
       "line": 30,
@@ -297,6 +303,21 @@
       "command": "php shuriken omakase"
     },
     {
+      "file": ".github/workflows/shuri10k.yml",
+      "line": 45,
+      "command": "php shuriken image:scrape \\"
+    },
+    {
+      "file": ".github/workflows/shuri10k.yml",
+      "line": 55,
+      "command": "php shuriken image:export \\"
+    },
+    {
+      "file": "./.github/workflows/10k.yml",
+      "line": 26,
+      "command": "php shuriken image:scrape --trends=us --max=20000"
+    },
+    {
       "file": "./.github/workflows/5000.yml",
       "line": 30,
       "command": "php shuriken image:scrape --trends=us --max=5000"
@@ -345,6 +366,16 @@
       "file": "./.github/workflows/run.yml",
       "line": 30,
       "command": "php shuriken omakase"
+    },
+    {
+      "file": "./.github/workflows/shuri10k.yml",
+      "line": 45,
+      "command": "php shuriken image:scrape \\"
+    },
+    {
+      "file": "./.github/workflows/shuri10k.yml",
+      "line": 55,
+      "command": "php shuriken image:export \\"
     },
     {
       "file": "./shuriken/README.md",
